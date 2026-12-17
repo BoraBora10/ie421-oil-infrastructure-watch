@@ -1,0 +1,104 @@
+{
+  "S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043": {
+    "manifest.safe": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043.SAFE/manifest.safe",
+      "md5": "82ed9f6307627dcf469fd2ba6943ed5e",
+      "size": 48685,
+      "generation": "1762943408090334"
+    },
+    "MTD_MSIL1C.xml": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043.SAFE/MTD_MSIL1C.xml",
+      "md5": "8c8e53fb5e8f9ff98ab09aff8952a550",
+      "size": 45458,
+      "generation": "1762943408069693"
+    }
+  },
+  "S2A_MSIL1C_20220624T100041_N0400_R122_T34VEN_20220624T120211": {
+    "manifest.safe": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220624T100041_N0400_R122_T34VEN_20220624T120211.SAFE/manifest.safe",
+      "md5": "03e0d56dbd950f20c831e568cf1f392d",
+      "size": 48685,
+      "generation": "1656101845166072"
+    },
+    "MTD_MSIL1C.xml": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220624T100041_N0400_R122_T34VEN_20220624T120211.SAFE/MTD_MSIL1C.xml",
+      "md5": "f3279958db5f91843601302cbd23dedc",
+      "size": 45683,
+      "generation": "1656101845984429"
+    }
+  },
+  "S2A_MSIL1C_20220813T095601_N0400_R122_T34VEN_20220813T120233": {
+    "manifest.safe": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220813T095601_N0400_R122_T34VEN_20220813T120233.SAFE/manifest.safe",
+      "md5": "a6ea8353f25368184608554e46d52f19",
+      "size": 48684,
+      "generation": "1660415079562722"
+    },
+    "MTD_MSIL1C.xml": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220813T095601_N0400_R122_T34VEN_20220813T120233.SAFE/MTD_MSIL1C.xml",
+      "md5": "b0d9c8a305e4c9f72779445a28d7e4d8",
+      "size": 45585,
+      "generation": "1660415079017652"
+    }
+  },
+  "S2A_MSIL1C_20220617T100611_N0400_R022_T34VER_20220617T135008": {
+    "manifest.safe": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220617T100611_N0400_R022_T34VER_20220617T135008.SAFE/manifest.safe",
+      "md5": "91230d38b60ceecec4193a980575cd8a",
+      "size": 48681,
+      "generation": "1655501237216882"
+    },
+    "MTD_MSIL1C.xml": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220617T100611_N0400_R022_T34VER_20220617T135008.SAFE/MTD_MSIL1C.xml",
+      "md5": "ef43aa6a59d431bc36153210b97173a3",
+      "size": 45695,
+      "generation": "1655501239238578"
+    }
+  },
+  "S2B_MSIL1C_20220712T100559_N0400_R022_T34VER_20220712T121613": {
+    "manifest.safe": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2B_MSIL1C_20220712T100559_N0400_R022_T34VER_20220712T121613.SAFE/manifest.safe",
+      "md5": "0e348ac958acd746f00d24f86c939f0c",
+      "size": 48681,
+      "generation": "1657653789853026"
+    },
+    "MTD_MSIL1C.xml": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2B_MSIL1C_20220712T100559_N0400_R022_T34VER_20220712T121613.SAFE/MTD_MSIL1C.xml",
+      "md5": "e4bde324314ac8c9e27efe220ef6eb44",
+      "size": 45552,
+      "generation": "1657653793051705"
+    }
+  },
+  "S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136": {
+    "manifest.safe": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/manifest.safe",
+      "md5": "4568cd3f581c498a7c8499124d1d0f09",
+      "size": 48681,
+      "generation": "1661537851933276"
+    },
+    "MTD_MSIL1C.xml": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/MTD_MSIL1C.xml",
+      "md5": "20ff57b8d6b5f867d1ca8e731822d581",
+      "size": 45796,
+      "generation": "1661537851252934"
+    },
+    "B04.jp2": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/GRANULE/L1C_T34VER_A037485_20220826T100933/IMG_DATA/T34VER_20220826T100611_B04.jp2",
+      "md5": "cc83d954470f64039415654450f822b8",
+      "size": 86348843,
+      "generation": "1661537837891204"
+    },
+    "B03.jp2": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/GRANULE/L1C_T34VER_A037485_20220826T100933/IMG_DATA/T34VER_20220826T100611_B03.jp2",
+      "md5": "e16aa399e11ad67605c9c681f1ca9faf",
+      "size": 88367104,
+      "generation": "1661537835559496"
+    },
+    "B02.jp2": {
+      "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/GRANULE/L1C_T34VER_A037485_20220826T100933/IMG_DATA/T34VER_20220826T100611_B02.jp2",
+      "md5": "5dbc0e483e52f4587d2f48b864de9a75",
+      "size": 88422208,
+      "generation": "1661537834271675"
+    }
+  }
+}

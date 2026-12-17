@@ -1,0 +1,118 @@
+{
+  "record": "10.5281/zenodo.10046342",
+  "license": "cc-by-4.0",
+  "images": [
+    {
+      "product": "S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043",
+      "TCI.jp2": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043.SAFE/GRANULE/L1C_T34VEN_A022742_20210714T100028/IMG_DATA/T34VEN_20210714T100029_TCI.jp2",
+        "md5": "88973870f9065953dbafbd3b39a2203b",
+        "size": 135478071,
+        "generation": "1762943414502297"
+      },
+      "MTD_TL.xml": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043.SAFE/GRANULE/L1C_T34VEN_A022742_20210714T100028/MTD_TL.xml",
+        "md5": "60a04861677e291db893ab9f5709e751",
+        "size": 625038,
+        "generation": "1762943408606002"
+      }
+    },
+    {
+      "product": "S2A_MSIL1C_20220624T100041_N0400_R122_T34VEN_20220624T120211",
+      "TCI.jp2": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220624T100041_N0400_R122_T34VEN_20220624T120211.SAFE/GRANULE/L1C_T34VEN_A036584_20220624T100039/IMG_DATA/T34VEN_20220624T100041_TCI.jp2",
+        "md5": "a48562318a836f2d4f3530224c85bafe",
+        "size": 135535285,
+        "generation": "1656101826869028"
+      },
+      "MTD_TL.xml": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220624T100041_N0400_R122_T34VEN_20220624T120211.SAFE/GRANULE/L1C_T34VEN_A036584_20220624T100039/MTD_TL.xml",
+        "md5": "ca687ce79bd9f9b0be791e69ceb0c2d9",
+        "size": 624765,
+        "generation": "1656101827089629"
+      }
+    },
+    {
+      "product": "S2A_MSIL1C_20220813T095601_N0400_R122_T34VEN_20220813T120233",
+      "TCI.jp2": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220813T095601_N0400_R122_T34VEN_20220813T120233.SAFE/GRANULE/L1C_T34VEN_A037299_20220813T095628/IMG_DATA/T34VEN_20220813T095601_TCI.jp2",
+        "md5": "c88e3bd41046e98a45c7cae4b8f9655c",
+        "size": 135281642,
+        "generation": "1660415072638087"
+      },
+      "MTD_TL.xml": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/EN/S2A_MSIL1C_20220813T095601_N0400_R122_T34VEN_20220813T120233.SAFE/GRANULE/L1C_T34VEN_A037299_20220813T095628/MTD_TL.xml",
+        "md5": "ceb09d20ca279ee8cd9815dcdb21824a",
+        "size": 624980,
+        "generation": "1660415072859177"
+      }
+    },
+    {
+      "product": "S2A_MSIL1C_20220617T100611_N0400_R022_T34VER_20220617T135008",
+      "TCI.jp2": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220617T100611_N0400_R022_T34VER_20220617T135008.SAFE/GRANULE/L1C_T34VER_A036484_20220617T100606/IMG_DATA/T34VER_20220617T100611_TCI.jp2",
+        "md5": "3e8e89411d7b898edb8108f51dd0b106",
+        "size": 115599438,
+        "generation": "1655501230940282"
+      },
+      "MTD_TL.xml": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220617T100611_N0400_R022_T34VER_20220617T135008.SAFE/GRANULE/L1C_T34VER_A036484_20220617T100606/MTD_TL.xml",
+        "md5": "ddd70a08feb0775ee1d010144db932ef",
+        "size": 624555,
+        "generation": "1655501231094462"
+      }
+    },
+    {
+      "product": "S2B_MSIL1C_20220712T100559_N0400_R022_T34VER_20220712T121613",
+      "TCI.jp2": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2B_MSIL1C_20220712T100559_N0400_R022_T34VER_20220712T121613.SAFE/GRANULE/L1C_T34VER_A027933_20220712T100559/IMG_DATA/T34VER_20220712T100559_TCI.jp2",
+        "md5": "66633d8c9c7c27fcacfe4df7fc6e8d74",
+        "size": 112335438,
+        "generation": "1657653781933074"
+      },
+      "MTD_TL.xml": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2B_MSIL1C_20220712T100559_N0400_R022_T34VER_20220712T121613.SAFE/GRANULE/L1C_T34VER_A027933_20220712T100559/MTD_TL.xml",
+        "md5": "81bf34f89442a665fecb9e07d9472acc",
+        "size": 624983,
+        "generation": "1657653782148468"
+      }
+    },
+    {
+      "product": "S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136",
+      "TCI.jp2": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/GRANULE/L1C_T34VER_A037485_20220826T100933/IMG_DATA/T34VER_20220826T100611_TCI.jp2",
+        "md5": "bdd86f0423e57b93c7901d0c0604545d",
+        "size": 24535040,
+        "generation": "1661537844178619"
+      },
+      "MTD_TL.xml": {
+        "url": "https://storage.googleapis.com/gcp-public-data-sentinel-2/tiles/34/V/ER/S2A_MSIL1C_20220826T100611_N0400_R022_T34VER_20220826T135136.SAFE/GRANULE/L1C_T34VER_A037485_20220826T100933/MTD_TL.xml",
+        "md5": "f144c0e2eb8a0304efad816b9e1ca6c0",
+        "size": 624815,
+        "generation": "1661537844375017"
+      }
+    }
+  ],
+  "references": {
+    "34VER": {
+      "url": "https://zenodo.org/api/records/10046342/files/34VER.gpkg/content",
+      "size": 217088,
+      "md5": "31746315aeace4e523894e85ad2ce9ef"
+    },
+    "34VEN": {
+      "url": "https://zenodo.org/api/records/10046342/files/34VEN.gpkg/content",
+      "size": 409600,
+      "md5": "d7e3cff950d40951a7cfe47853030dda"
+    }
+  },
+  "compared_record": "10.5281/zenodo.15019034",
+  "later_test_products_in_mirror": {
+    "S2B_MSIL1C_20210714T100029_N0500_R122_T34VEN_20230224T120043": true,
+    "S2B_MSIL1C_20220619T100029_N0510_R122_T34VEN_20240627T204751": false,
+    "S2A_MSIL1C_20220624T100041_N0510_R122_T34VEN_20240714T110124": false,
+    "S2A_MSIL1C_20220813T095601_N0510_R122_T34VEN_20240717T115958": false,
+    "S2A_MSIL1C_20220617T100611_N0510_R022_T34VER_20240627T094433": false,
+    "S2B_MSIL1C_20220712T100559_N0510_R022_T34VER_20240718T033027": false,
+    "S2A_MSIL1C_20220826T100611_N0510_R022_T34VER_20240705T062429": false
+  }
+}

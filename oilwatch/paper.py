@@ -3,6 +3,7 @@
 import argparse
 from base64 import b64encode
 import csv
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -164,6 +165,45 @@ def us_recall(report):
     return table(["Reference groups", "First group", "Second group"], rows)
 
 
+def optical_tables(root):
+    """Use published aggregates, checking them against a local replay if available."""
+    folder = root / "data/holdout_optical"
+    report = read(folder / "results.json")
+    local = root / "outputs/optical/verified/metrics.json"
+    if local.exists() and report != read(local):
+        raise ValueError("Finnish replay disagrees with published aggregates")
+    if report["seal_sha256"] != sha256((folder / "seal.json").read_bytes()).hexdigest():
+        raise ValueError("Unexpected Finnish run commitment")
+    dates, pooled = [], []
+    records = report["scenes"]
+    extra, = [s for s in records if s["date"].startswith("2021")]
+    primary = [s for s in records if s["date"].startswith("2022")]
+    if len(primary) != 5 or len(records) != 6:
+        raise ValueError("Incomplete Finnish roster")
+    for row in sorted(records, key=lambda r: r["date"]):
+        c, d = row["counts"], row["date"]
+        dates.append([f'{d[:4]}-{d[4:6]}-{d[6:]}', row["tile"],
+                      f'{c["eligible"]}/{c["planned"]}', f'{c["references"]}/{c["layer_boxes"]}',
+                      c["predictions"], row["0.50"]["matches"], row["0.75"]["matches"]])
+    for name, row, group in [("2022", report["primary"], primary), ("2021", extra, [extra]),
+                             ("All six", report["sensitivity_all"], records)]:
+        c = row["counts"]
+        if any(v != sum(s["counts"][k] for s in group) for k, v in c.items()):
+            raise ValueError("Finnish count totals disagree")
+        for key in ("0.50", "0.75"):
+            m = row[key]
+            if m["matches"] != sum(s[key]["matches"] for s in group):
+                raise ValueError("Finnish match totals disagree")
+            pooled.append([name, key, m["matches"], m["unmatched_predictions"],
+                           m["unmatched_references"], *[fmt(m[k], 1, 4) for k in
+                           ("label_precision", "label_recall", "label_f1", "mean_matched_iou")]])
+    return {
+        "optical_dates": table(["Date", "Tile", "Windows", "Boxes", "Pred.", "≥ 0.50", "≥ 0.75"], dates),
+        "optical_pooled": table(["Set", "IoU", "Hits", "Unpaired pred.", "Misses",
+                                 "P′", "Recall", "F1′", "Mean IoU"], pooled),
+    }
+
+
 def results(root, prices):
     base = root / "outputs"
     network = base / "network"
@@ -178,6 +218,7 @@ def results(root, prices):
             rows.append(box_row(label + " " + method, subset["test"], subset[method]))
     out["refined"] = table(BOX_COLUMNS, rows)
     out["us_recall"] = us_recall(improved["usa"])
+    out.update(optical_tables(root))
     primary = read(base / "ships/metrics.json")
     single = read(base / "ships/single_thread/metrics.json")
     rows = []
@@ -286,8 +327,11 @@ def generate(refresh=False):
         text = text[:text.index(begin) + len(begin)] + "\n\n" + content + "\n\n" + text[text.index(end):]
     target = ROOT if refresh else base
     figures(ROOT, target / "figures", prices)
-    (target / "REPORT.md").write_text(text, encoding="utf-8")
-    html = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
+    # The editable original is at the repository root. Both local views live
+    # one level below it and share the same evidence files, without duplicating data.
+    local = text.replace("](data/holdout_optical/", "](../data/holdout_optical/")
+    (target / "REPORT.md").write_text(text if refresh else local, encoding="utf-8")
+    html = markdown.markdown(local, extensions=["tables", "fenced_code", "sane_lists"])
     def embed(match):
         data = b64encode((target / match[1]).read_bytes()).decode("ascii")
         return 'src="data:image/png;base64,' + data + '"'

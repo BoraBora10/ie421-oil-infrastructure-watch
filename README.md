@@ -16,6 +16,8 @@ A result worth inspecting is **19 May to 23 June 2024**. Two large hulls appear 
 
 The study covers 27 Rotterdam observations and 336 other monthly crops across **14 additional ports**. A supervised occupancy classifier matched 61/80 eligible AI visual reviews versus 58/80 for the shape rule. Without Gothenburg both scored 58/77. Separate whole-image CNN experiments evaluate vessel localization against an imperfect public export. The revised model achieved F1 of 0.699 in Denmark and 0.280 in the US, where recall was 18%. The same evaluation pools were scored in an earlier run with a different original-model comparator. These comparisons are exploratory. No model here verifies tanker type, cargo, vessel identity or infrastructure damage.
 
+**The frozen vessel detector failed to transfer to the Finnish sample.** It matched 0/313 sampled expert boxes from 88 predictions on five 2022 dates, at both IoU 0.50 and 0.75. Adding July 2021 gave 0/437 from 110 predictions. Only 21.74% of each tile was sampled. The annotation policy and unreplicated masks leave the status of unmatched detections uncertain. See [the external validation](data/holdout_optical/README.md). Generic vessel labels cannot verify tanker type.
+
 Historical Brent and EUR/USD forecasts missed both the expanding mean and zero-change benchmarks over 13 matched target months. Only four forecasts were issued after the final development image, three after the end of that month. No eligible panel forecasts remain with 30 additional days of imagery delay. All paper results are illustrative reference-price calculations. The code contains no order or account integration.
 
 ## Run locally
@@ -49,6 +51,10 @@ python -m oilwatch.paper
 ```
 
 Once the datasets are present, add `--offline` to the ship-box and refined commands. Translation and paper rendering always work locally. The default paper command reads the editable [REPORT.md](REPORT.md) and saved metrics. It produces `outputs/REPORT.md`, `outputs/figures/` and **`outputs/written.html`**, a self-contained copy suitable for browser printing. The optional `python -m oilwatch.paper --refresh` updates the repository figures and only the marked table blocks of the source report. Review the surrounding narrative, dates and captions yourself after changing a study. The separate [dashboard template](oilwatch/report.html) can be edited without changing evaluation code.
+
+### Check the frozen detector on the Finnish coast
+
+The [external validation record](data/holdout_optical/README.md) documents the six exact Sentinel-2 products, expert annotations, archived digests, the 2021 version conflict and the replay commands. This experiment tests generic vessel localization on fixed coastal windows. It runs separately from the oil terminal dashboard and the forecasts. The report can render from the published aggregates without exposing the underlying imagery, boxes or weights.
 
 ### Extend the experiment
 

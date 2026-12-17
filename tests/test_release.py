@@ -47,6 +47,10 @@ def test_saved_paper_matches_experiment_tables():
         assert f"<!-- {name} -->\n\n{block}\n\n<!-- /{name} -->" in md
     assert html.count('src="data:image/png;base64,') == html.count("<figure>") == 7
     assert html.count("<table>") >= len(blocks)
+    for doc in ("README.md", "seal.json"):
+        link = "../data/holdout_optical/" + doc
+        assert f'href="{link}"' in html and (base / link).is_file()
+        assert f"]({link})" in (base / "REPORT.md").read_text()
     assert 'src="figures/' not in html and "REFINED_SECTION" not in html
     m = json.loads((base / "refined/metrics.json").read_text())
     assert m["fit"]["ids"] == m["original_train"]["ids"]
@@ -71,3 +75,57 @@ def test_us_recall_reconciles_with_full_sample():
     groups["single"]["references"] = 1
     with pytest.raises(ValueError, match="disagree"):
         paper.us_recall(sample)
+
+
+def test_finnish_public_commitment_and_aggregate_arithmetic():
+    """Auditable on a clean checkout, including systems without PyTorch."""
+    from hashlib import sha256
+
+    folder = ROOT / "data/holdout_optical"
+    seal = folder / "seal.json"
+    receipt = json.loads(seal.read_bytes())["sha256"]
+    verified = json.loads((folder / "results.json").read_bytes())
+    assert verified["seal_sha256"] == sha256(seal.read_bytes()).hexdigest()
+    assert verified["documented_empty_scenes"] == 0
+    assert verified["empty_scene_false_alarm_rate"] is None
+    for key, name in {
+        "scorer": "optical_score.py", "overlap_code": "optical_overlap.py", "audit_code": "optical_audit.py",
+        "source_adapter": "optical_source.py", "inference": "optical.py", "reconstruction": "optical_freeze.py",
+    }.items():
+        assert receipt.get(key, receipt["pins"].get(key)) == sha256((ROOT/"oilwatch"/name).read_bytes()).hexdigest()
+    for name, digest in receipt["pins"].items():
+        if "." in name:
+            assert sha256((folder / name).read_bytes()).hexdigest() == digest
+    for name, digest in json.loads((folder / "freeze.json").read_bytes())["sha256"].items():
+        assert sha256((ROOT / name).read_bytes()).hexdigest() == digest
+    assert receipt["pins"]["weights"] == (folder / "weights.sha256").read_text().strip()
+    overlap = (folder / "overlap.json").read_bytes()
+    assert receipt["overlap_report"] == sha256(overlap).hexdigest()
+    assert receipt["roster"] == json.loads(overlap)["roster_sha256"]
+    assert receipt["window_digests"] == json.loads(overlap)["window_digests_sha256"]
+    assert verified["primary"]["counts"]["planned"] == 125
+    c = verified["sensitivity_all"]["counts"]
+    assert c["eligible"] == receipt["eligible_windows"] == json.loads(overlap)["scanned_windows"]
+    assert (c["planned"], c["layer_boxes"]) == (150, 1627)
+    for row in [*verified["scenes"], verified["primary"], verified["sensitivity_all"]]:
+        counts = row["counts"]
+        labels, preds = counts["references"], counts["predictions"]
+        assert labels + counts["outside_grid"] + counts["in_rejected"] == counts["layer_boxes"]
+        assert 0 <= counts["predictions_without_reference"] <= preds
+        assert 0 <= counts["windows_without_reference"] <= counts["eligible"] <= counts["planned"]
+        assert 0 <= row["0.75"]["matches"] <= row["0.50"]["matches"] <= min(preds, labels)
+        for key in ("0.50", "0.75"):
+            m = row[key]
+            hits = m["matches"]
+            assert m["unmatched_predictions"] + hits == preds
+            assert m["unmatched_references"] + hits == labels
+            assert m["label_precision"] == (hits / preds if preds else None)
+            assert m["label_recall"] == (hits / labels if labels else None)
+            assert m["label_f1"] == (2*hits/(preds+labels) if preds+labels else None)
+            if hits:
+                assert float(key) <= m["mean_matched_iou"] <= 1
+            else:
+                assert m["mean_matched_iou"] is None
+    md = (ROOT / "REPORT.md").read_text()
+    for name, block in paper.optical_tables(ROOT).items():
+        assert f"<!-- {name} -->\n\n{block}\n\n<!-- /{name} -->" in md

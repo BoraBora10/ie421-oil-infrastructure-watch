@@ -2,15 +2,17 @@
 
 **IE421 · Oil Infrastructure Watch**
 
-Rotterdam and 14 additional European and Mediterranean ports · 2023–2025
+Rotterdam and 14 additional ports · 2023–2025
+
+External vessel localization on the Finnish coast · 2021–2022
 
 ## Abstract
 
 Two large hulls were visible at Rotterdam on 19 May 2024. Five weeks later the count was still two, although a different pair of berths was occupied. This distinction motivates the project. Can a satellite reliably show **where activity changes**, and how much does that observation tell us about trade?
 
-We processed 363 Sentinel-2 windows. On 80 usable, visually reviewed berth observations outside Rotterdam, a trained image classifier agreed with 61 AI readings and a shape rule agreed with 58. **Omitting Gothenburg leaves both at 58/77.** Rotterdam tank counts also hid location errors. Every one of 309 development tank detections contained a clipped display pixel, leaving the strict physical-change screen with no usable positive evidence.
+The terminal study used 363 Sentinel-2 windows. On 80 usable, visually reviewed berth observations outside Rotterdam, a trained image classifier agreed with 61 AI readings and a shape rule agreed with 58. **Omitting Gothenburg leaves both at 58/77.** Rotterdam tank counts also hid location errors. Every one of 309 development tank detections contained a clipped display pixel, leaving the strict physical-change screen with no usable positive evidence.
 
-A first neural detector matched only 7 of 180 US boxes, and changing CPU thread count reversed its ranking. A revised detector calibrated on separate Danish groups achieved F1 of 0.699 in Denmark and 0.280 in the US at overlap 0.50. Its US recall remained only 18%. The labels cover vessels in general. Tanker recognition remains unvalidated.
+A first neural detector matched only 7 of 180 US boxes, and changing CPU thread count reversed its ranking. A revised detector calibrated on separate Danish groups achieved F1 of 0.699 in Denmark and 0.280 in the US at overlap 0.50. Its US recall remained only 18%. **The frozen detector then failed on the Finnish coast.** On five 2022 dates, none of 88 predictions matched the 313 sampled expert boxes at IoU 0.50 or 0.75. Those are generic vessel labels. Tanker recognition remains unvalidated.
 
 > **The price tests were negative.** On 13 matched months, the satellite model's mean absolute error was 445.81 basis points for Brent and 137.72 for EUR/USD. Predicting zero change gave 427.23 and 128.07 respectively. Four forecasts were issued after the final development image, three after its calendar month ended. With 30 extra days of satellite delay, no panel forecast was eligible.
 
@@ -36,10 +38,11 @@ This IE421 project was developed with coding agents for retrieval, image review,
 | External Sentinel-2 L2A | 14 ports × 24 months, January 2023–December 2024 | Transfer, coverage and economic tests |
 | OpenStreetMap and image reviews | 39 mapped tanks, dated visibility checks, AI hull boxes and berth states | Proxy references with explicit exclusions |
 | SEN2MS optical export | Separate 128 × 128 patches with single-class vessel boxes | Learned ship localization experiment |
+| Finnish coast Sentinel-2 L1C | Six acquisitions over two tiles and separately drawn expert boxes | Frozen detector transfer to a fixed coastal sample |
 | Kpler, UN Global Platform and IMF PortWatch | 336 monthly sums of AIS-derived tanker entries | Same-month descriptive cross-check |
 | EIA and ECB | 588 Brent prices and 594 exchange rates, January 2023–April 2025 | Later-month reference changes |
 
-**Acquisition.** The client resolves Earth Search STAC item IDs to public cloud-optimized GeoTIFF assets. It checks the asset host, projected grid, size, pixel format and HTTP byte ranges before decoding only the blocks covering each site. The 20 m scene classification layer (SCL) expands by nearest neighbor onto the native 10 m true-color grid. SHA-256 hashes cover the decoded RGB and native SCL windows. Catalog timestamps and checksums allow changes in online assets to be detected. An identical current window cannot establish which version was historically available.
+**Terminal acquisition.** The client resolves Earth Search STAC item IDs to public cloud-optimized GeoTIFF assets. It checks the asset host, projected grid, size, pixel format and HTTP byte ranges before decoding only the blocks covering each site. The 20 m scene classification layer (SCL) expands by nearest neighbor onto the native 10 m true-color grid. SHA-256 hashes cover the decoded RGB and native SCL windows. Catalog timestamps and checksums allow changes in online assets to be detected. An identical current window cannot establish which version was historically available.
 
 **Geography.** Rotterdam's 304 × 240 pixel window covers 3.04 × 2.40 km on tile 31UET. Each other site has a separate grid, crop and fixed polygons, traced from imagery of jetty faces. The zones cover selected water areas. Some terminals handle multiple products. Official operator descriptions and visible geometry support the site context only. Coordinates, source scenes and selection catalogs accompany the project. Genoa's first polygons fell on land. The corrected geometry was checked against 2022 imagery and the four review dates were reread before the transfer scores were computed.
 
@@ -252,7 +255,7 @@ We bounded Gaussian spread per axis to 1.5–4 source pixels, preserving the ful
 
 **Evaluation pools and run history.** We excluded every evaluation component touching development, the previously explored USA/val sample or the other evaluation pool. The remaining 74 DEN/val and 401 USA/train patches were reserved for evaluation. The latter name is the exporter's split label. No US image trained either network. This is a repeated, exploratory evaluation. The earlier US failure motivated the redesign. Grouping limits exact overlap but cannot establish independence of acquisitions, countries or underlying scenes.
 
-An earlier run had already scored these same 60 Danish and 578 US boxes. It trained the original comparator on all 367 Danish development patches with a fixed 0.50 cutoff. That comparator scored F1 of 0.286 in Denmark and 0.100 in the US. Its larger training set and different threshold policy made the comparison uneven. Table 5b therefore uses identical training groups and separate development calibration for both models. The original comparator changed. The revised detector used the same fit IDs and 0.40 cutoff and produced identical per-patch scores in both runs. A fresh, prospectively registered test is still needed.
+An earlier run had already scored these same 60 Danish and 578 US boxes. It trained the original comparator on all 367 Danish development patches with a fixed 0.50 cutoff. That comparator scored F1 of 0.286 in Denmark and 0.100 in the US. Its larger training set and different threshold policy made the comparison uneven. Table 5b therefore uses identical training groups and separate development calibration for both models. The original comparator changed. The revised detector used the same fit IDs and 0.40 cutoff and produced identical per-patch scores in both runs. Section 5.6 reports a separate predeclared test on Finnish coastal imagery. Establishing acquisition independence would require traceable source metadata for both datasets.
 
 <!-- refined -->
 
@@ -293,6 +296,56 @@ Using one representative for each of the 324 US components retained 391 boxes. R
 ![Confidence calibration curves and performance by evaluation pool](figures/detectors.png)
 
 *Figure 6. Both score cutoffs come from the same Danish calibration groups. The right panel evaluates the fixed choices. Higher F1 in Denmark than in the US points to a transfer problem. The figure uses aggregate metrics only.*
+
+### 5.6 A frozen search on the Finnish coast
+
+**The detector failed to transfer to this sample.** At IoU 0.50 and 0.75, none of its 88 predictions matched the 313 sampled 2022 references. The US and Danish benchmarks used patches that often put a vessel near the middle. We therefore ran the same detector over a systematic sample of coastal imagery. The Finnish Environment Institute's two experts drew vessel boxes independently of this project. Their labels can include wakes. They used a two-by-two-pixel minimum and left persistent features unmarked. This changes both the size of a target and what counts as a target.
+
+**Selection before label access.** The [May 2024 source](https://doi.org/10.5281/zenodo.10046342) lists six test acquisitions on two tiles. All six product IDs were present on the public mirror. The March 2025 release lists seven test acquisitions, adds 19 June 2022, changes several processing versions and revises one July count. Only one of its exact product IDs was present there. We used only the original release. The 2024 product and count tables disagree on processing baseline N0500 versus N0301 for 14 July 2021. We used N0500 and separated that date from the five-date 2022 primary comparison. Public metadata included aggregate counts. Neither these counts nor box locations determined the grid or model.
+
+**Frozen search.** We reconstructed the previously selected CNN with its 285 Danish fitting patches and hashed the tensors. Each 10,980 × 10,980 image contributed a 5 × 5 grid of disjoint 1,024-pixel squares. We kept windows with at least 95% nonblack pixels. Each retained square required 121 overlapping 128-pixel crops, including end-aligned edges. We applied the original square-root RGB scaling, eight views, score ≥ 0.40 and suppression above IoU 0.30 within and across crops. We used no Finnish data for fitting or model selection and never chose crops from reference locations.
+
+Five dates supplied native 10 m L1C true-color images. For 26 August, the file named as true color was a metadata archive even though its checksum matched. We used the same product's red, green and blue bands under the predeclared fallback. We restored 15-bit samples from their left-aligned 16-bit buffers before subtracting 1,000. A reflectance of 0.25 reaches byte 255 in this conversion. Native L1C true color saturates at 0.3563 and reserves zero for missing pixels. The fallback can clip bright pixels sooner and map dark water to black. This is a source of variation across dates.
+
+<!-- optical_dates -->
+
+| Date | Tile | Windows | Boxes | Pred. | ≥ 0.50 | ≥ 0.75 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2021-07-14 | 34VEN | 25/25 | 124/450 | 22 | 0 | 0 |
+| 2022-06-17 | 34VER | 25/25 | 11/83 | 12 | 0 | 0 |
+| 2022-06-24 | 34VEN | 25/25 | 120/424 | 27 | 0 | 0 |
+| 2022-07-12 | 34VER | 25/25 | 40/183 | 12 | 0 | 0 |
+| 2022-08-13 | 34VEN | 25/25 | 113/399 | 24 | 0 | 0 |
+| 2022-08-26 | 34VER | 25/25 | 29/88 | 13 | 0 | 0 |
+
+<!-- /optical_dates -->
+
+*Table 5d. Windows retained over planned, followed by reference centers retained over v1 layer records, predictions and one-to-one matches at each IoU. The 2021 row is a sensitivity check. The sampled area fraction refers to the tile grid, including land.*
+
+All 150 windows passed the support rule. Each date covers 21.74% of its tile grid. In 2022, 313 of 1,177 reference centers fell inside the sample and 864 lay outside. Including 2021, 437 of 1,627 were sampled and 1,190 lay outside. We kept every eligible window, including 85 of 125 primary windows with no recorded box. Those 85 contributed 51 of the 88 predictions. Across all six dates, 101 such windows contributed 70 of 110 predictions.
+
+<!-- optical_pooled -->
+
+| Set | IoU | Hits | Unpaired pred. | Misses | P′ | Recall | F1′ | Mean IoU |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2022 | 0.50 | 0 | 88 | 313 | 0.0000 | 0.0000 | 0.0000 | — |
+| 2022 | 0.75 | 0 | 88 | 313 | 0.0000 | 0.0000 | 0.0000 | — |
+| 2021 | 0.50 | 0 | 22 | 124 | 0.0000 | 0.0000 | 0.0000 | — |
+| 2021 | 0.75 | 0 | 22 | 124 | 0.0000 | 0.0000 | 0.0000 | — |
+| All six | 0.50 | 0 | 110 | 437 | 0.0000 | 0.0000 | 0.0000 | — |
+| All six | 0.75 | 0 | 110 | 437 | 0.0000 | 0.0000 | 0.0000 | — |
+
+<!-- /optical_pooled -->
+
+*Table 5e. Agreement with supplied boxes. With M matched pairs, D detections and L sampled reference boxes, P′ = M/D, recall = M/L and F1′ = 2M/(D+L). Mean IoU covers matched pairs only. A dash means an undefined ratio. The five 2022 dates form the primary set. The pooled rows add 2021 to those same dates.*
+
+Including the 2021 revisit left zero matches against 437 references. Precision relative to the annotations, recall and F1 are zero at both cutoffs. Mean matched IoU is undefined.
+
+**Why check the geometry?** A georeferencing mistake could also produce zero matches. An independent check decoded all 1,627 polygons, verified their bounds and repeated the comparison in pixels and projected meters. The upper-left pixel centers lay half a pixel inside the grid edges, as expected. Of 359 possible within-window pairs across the six dates, only one intersected at all, with IoU 0.293584. One-to-one assignment could not have produced a match. In the primary sample, the median shorter side measured 4.15 pixels for references and 7.71 for predictions. This post-score observation shows a scale difference. It cannot isolate the effects of vessel size, wakes, rendering, background or training bias.
+
+**Coverage limits.** The southern 34VEN strip overlapping 34VEM is deliberately unannotated. The last sampled window ends 12.52 km north of the tile's southern edge, clear of that roughly 9.5 km strip. The provider also filtered predictions using Finnish waters and borders, rocks, navigation lights, turbines and object size. We could not reconstruct dated masks from the release. We report raw agreement in the sampled windows with no such filtering. The support screen cannot certify water, cloud clearance or completeness. Unmatched predictions are unresolved. There are **zero documented empty scenes**, so an empty-scene false-alarm rate and true-negative rate are unmeasured. This prevents direct comparison with the authors' filtered benchmark or a claim about whole-scene precision.
+
+**How independent is this test?** The [pre-label receipt](data/holdout_optical/seal.json) binds the six-scene prediction ledger and the ordered window roster to the model, inputs, scorer and overlap audit. It checks local consistency but cannot independently prove access order. The two image passes agreed on every decoded window hash. Across 152,712,150 positions, no exact translation of a nonconstant 16 × 16 block from the 1,061 prior patches was found. The original export lacks source dates and georeferenced tile IDs, and its upstream provenance remains unresolved. Different renderings can hide shared source pixels. This is a geographically external, independently annotated retrospective test. Exact acquisition independence is unverified. The dates revisit two locations and cannot be treated as independent replicates. No result here identifies tankers or establishes that every unmatched detection depicts a non-vessel.
 
 ## 6. Activity and price backtests
 
@@ -409,19 +462,20 @@ The learned signal still lost to zero change on both targets. Its slight Brent d
 
 ## 7. Future work
 
-1. **Freeze the entire system before the next observations.** Archive model weights, geometry, thresholds, audit hashes and decision dates. Preselect future overpasses at external ports. Have two human readers independently mark dated boxes, empty zones and visibility before revealing predictions. Adjudicate disagreements and report per-port false alarms and localization error.
+1. **Test on new port imagery.** Preserve the Finnish result and freeze any new model, geometry, thresholds, audit hashes and decision dates before the next observations. Preselect future overpasses at external ports. Have two human readers independently mark dated boxes, empty zones and visibility before revealing predictions. Adjudicate disagreements and report per-port false alarms and localization error.
 2. **Verify vessel type separately.** Match timestamped, licensed AIS tracks and vessel registers to imagery with a declared time and position tolerance. Validate on ports and dates absent from training. Include non-tankers, fixed pier structures and no-ship intervals. Cargo, capacity and operating status require additional evidence.
 3. **Validate physical events.** Obtain dated construction or removal records and independently mapped footprints, including unchanged controls. Use calibrated reflectance and registration checks around clipped roofs. Score event location, direction, delay and abstention on the same pairs.
 4. **Test economics prospectively.** Log observed publication times and price vintages. Use more frequent snapshots and longer non-overlapping periods. Start with berth dwell time or terminal throughput. Any later trading study needs actual instruments, executable timestamps and realistic costs.
 
 ## 8. Conclusion
 
-The most defensible finding is spatial. A constant count hid visible changes in berth occupancy, and a correct tank total concealed a missed location. Small samples, clipping, repeated map references and strong differences between ports limit what these detections can establish. The price experiments offer no evidence of a useful trading advantage. A credible next milestone is independent, prospective vessel and infrastructure validation.
+The most defensible finding is spatial. A constant count hid visible changes in berth occupancy, and a correct tank total concealed a missed location. Small samples, clipping, repeated map references and strong differences between ports limit what these detections can establish. The frozen vessel detector matched no expert boxes on the sampled Finnish coast, so its predictions are unsuitable for counting traffic there. The price experiments offer no evidence of a useful trading advantage. A credible next milestone is independent, prospective vessel and infrastructure validation.
 
 ## 9. References and data attribution
 
 - Contains modified Copernicus Sentinel data (2022–2025). [Earth Search STAC](https://earth-search.aws.element84.com/v1/api.html) and [Sentinel-2 COG archive](https://registry.opendata.aws/sentinel-2-l2a-cogs/) supply the catalog and image blocks. [Copernicus Sentinel-2 products](https://sentiwiki.copernicus.eu/web/s2-products) describes the product layers.
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Numbered Rotterdam tank ways and versions are recorded with the reference inventory. [Vopak](https://www.vopak.com/terminals/maasvlakte-olie-terminal-rotterdam?language_content_entity=en), [HAROPA](https://www.haropaport.com/fr/antiferle-havre), [Marseille Fos](https://www.marseille-port.fr/en/les-bassins), [Trieste TAL](https://www.tal-oil.com/en/transalpine-pipeline/trieste) and [Port of Gdańsk](https://www.portgdansk.pl/en/about-port/terminals-and-quays/liquid-fuel-terminal/) describe terminal context.
+- Janne Mäyrä and Ari-Pekka Jokinen, Finnish Environment Institute (Syke), [marine vessel annotations, 2024](https://doi.org/10.5281/zenodo.10046342), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We projected, sampled and clipped boxes for aggregate comparisons. [March 2025 catalog](https://doi.org/10.5281/zenodo.15019034) used for revision checks only. Contains modified Copernicus Sentinel data (2021–2022) from [Google Cloud Public Data](https://cloud.google.com/storage/docs/public-datasets/sentinel-2). See the [Sentinel legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice), [true-color definition](https://sentiwiki.copernicus.eu/web/glossary) and [sample decoding](https://github.com/python-pillow/Pillow/blob/12.2.0/src/libImaging/Jpeg2KDecode.c#L135-L176).
 - jfloresf, [sen2ms-optical export](https://huggingface.co/datasets/jfloresf/sen2ms-optical), revision `878772d858d31d6a491d1ecf459b821b68377351`. See Section 5.4 for attribution and label uncertainty.
 - **Port activity estimates.** Sources: Kpler; UN Global Platform; IMF PortWatch ([portwatch.imf.org](https://portwatch.imf.org/)). See the [PortWatch FAQ](https://portwatch.imf.org/pages/faqs), [daily port data](https://www.arcgis.com/home/item.html?id=83b1bbc7b3354c5fb1f40673bb8f852e) and [port directory](https://www.arcgis.com/home/item.html?id=acc668d199d1472abaaf2467133d4ca4). Monthly aggregates and comparisons are project calculations.
 - U.S. Energy Information Administration, [Europe Brent Spot Price FOB](https://www.eia.gov/dnav/pet/hist/RBRTED.htm), daily USD per barrel. European Central Bank, [EXR.D.USD.EUR.SP00.A](https://data.ecb.europa.eu/data/datasets/EXR/EXR.D.USD.EUR.SP00.A), USD per EUR, with [publication and usage notes](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html).
@@ -496,8 +550,21 @@ python -m pytest -q
 | Shape detection | detection.py, assessment.py, metrics.py | One-to-one assignment, missingness, order and transitions |
 | Failure analysis | diagnostics.py, availability.py, stress.py | Geometry, clipping and controlled perturbations |
 | Supervised models | learned.py, ship_boxes.py, refined.py | Training cohorts, label eligibility, split groups, thread count |
+| Finnish transfer | optical_freeze.py, optical_source.py, optical.py | Rebuilt tensor hash, SAFE digests and tiled RGB inference |
+| Pre-label checks | optical_overlap.py, optical_audit.py, optical_score.py | Ordered eligibility and image hashes, prediction seal, one-to-one agreement |
 | Economics | activity.py, forecast.py, chronology.py, brent.py | Source digests, simulated release gates and matched losses |
 | Presentation | visuals.py, report.py, plates.py, paper.py | Matching data, image overlays, tables and embedded figures |
+
+The Finnish test is a separate replay. After the refined cache exists, run the following commands from the project root using a fresh output directory. The [reproduction notes](data/holdout_optical/README.md) give the exact recorded runtime and overlap comparison. The report uses the published aggregate JSON. Use the recorded seal unchanged.
+
+```sh
+python -m oilwatch.optical_freeze
+python -m oilwatch.optical --run outputs/optical/replay
+python -m oilwatch.optical_overlap > outputs/optical/replay/overlap.json
+cmp data/holdout_optical/overlap.json outputs/optical/replay/overlap.json
+python -m oilwatch.optical_audit --run outputs/optical/replay
+python -m oilwatch.optical_score --run outputs/optical/replay
+```
 
 A first command-line save attempt failed at the final rename because the path class had not been imported. The corrected save path now has regression tests covering replacement of the selected report and preservation of unrelated files. Two complete matched runs produced byte-identical results on this machine.
 

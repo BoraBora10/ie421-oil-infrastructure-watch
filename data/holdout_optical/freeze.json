@@ -1,0 +1,23 @@
+{
+  "base": "4a20a918f32d023a4983f03fe8b77bf7662c682f",
+  "sha256": {
+    "oilwatch/refined.py": "3366f2a500e75556d927b0959ca77ae8c6c469c0b6c2f89d083c0a37b4b95b62",
+    "oilwatch/ship_boxes.py": "5c10fa21526b3a53384f0edca9c9ee16492d0dbcf72c6f30f5f7aee6e1712a07",
+    "oilwatch/metrics.py": "24a8e66a8e5b06151511600ac42b27667f2cd3d732722a1fa7075454981c99e9",
+    "data/ships/images.json": "ea2d85320eb912810f83d4e1ee513337abcde7c9b2723a193860461f3d5643b6",
+    "data/ships/refined_hashes.json": "b50cced4057c107d736ec9fc0bc2f8a3507a8fc8a5a7c22e8da69d6a84472f75",
+    "data/holdout_optical/protocol.md": "69d8f50f31643528d4d5c3dc1b0248070963e3b373b6c43bdb557f809f105728"
+  },
+  "fit_ids_sha256": "f362804027aa377aa3556c89e393c99021ec8f453b6cd3c10748280f4ee19dd7",
+  "fit_count": 285,
+  "torch": "2.10.0",
+  "seed": 2023,
+  "threads": 5,
+  "epochs": 40,
+  "confidence": 0.4,
+  "nms_iou": 0.3,
+  "iou": [
+    0.5,
+    0.75
+  ]
+}

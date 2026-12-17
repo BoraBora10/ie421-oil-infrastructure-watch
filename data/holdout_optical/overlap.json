@@ -1,0 +1,23 @@
+{
+  "source_manifest_sha256": "5adf1536c1b8607bff2d0bd849fe9a1865cf09c27d0194de38e33bd01d64ff69",
+  "safe_manifest_sha256": "74c9dc79f3d899351e5a0f5fef3ceb4d501acbdd2f4ba568cee73f6155dbb08b",
+  "adapter_sha256": "da4ed241eab01edbfbbbc1b9df7d061f316c8b08349c0f5d0cdf3fc444b181fa",
+  "audit_sha256": "9593fec7678e5ba96c9bd48d5713758dd689d364c3b8d9cd8f04833e49dece6a",
+  "roster_sha256": "d14bb7d904219db8b17e32615dc6af888700acdf6c22cbc8c6445fbb8b21ad92",
+  "window_digests_sha256": "f699f5171f9fdbc3c687883d5ac2cd759806b9ec4142f911080edcd88428c6b0",
+  "prior_revision": "878772d858d31d6a491d1ecf459b821b68377351",
+  "numpy": "2.3.5",
+  "pillow": "12.2.0",
+  "openjpeg": "2.5.4",
+  "prior_rgb_patches": 1061,
+  "prior_block_side_and_stride": 16,
+  "prior_grid_blocks": 67904,
+  "nonconstant_blocks": 67875,
+  "distinct_nonconstant_blocks": 67875,
+  "finnish_scenes": 6,
+  "planned_windows": 150,
+  "scanned_windows": 150,
+  "tested_positions_at_stride_one": 152712150,
+  "positions_with_exact_block_match": 0,
+  "scope": "Input RGB bytes only. An exact translated intersection of at least 31 by 31 pixels within one scanned window contains a full prior grid block. Only nonconstant blocks count. Different rendering, resampling, small overlaps or unsampled areas can hide common origins. Acquisition independence is unknown."
+}
