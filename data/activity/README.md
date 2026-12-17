@@ -1,7 +1,10 @@
 # Monthly tanker entries, January 2023 through December 2024
 
-The UN Global Platform and [IMF PortWatch](https://portwatch.imf.org/) are
-the sources for this research extract. PortWatch derives counts from vessel
+Sources: Kpler; UN Global Platform; IMF PortWatch ([portwatch.imf.org](https://portwatch.imf.org/)).
+
+The [PortWatch FAQ](https://portwatch.imf.org/pages/faqs) recommends this credit for port activity estimates.
+This extract sums the daily `portcalls_tanker` field in `Daily_Ports_Data` by port and month.
+PortWatch derives counts from vessel
 Automatic Identification System (AIS) signals. The IMF's
 [daily port data](https://www.arcgis.com/home/item.html?id=83b1bbc7b3354c5fb1f40673bb8f852e)
 define a call as entry into a port boundary, subject to a transit filter.

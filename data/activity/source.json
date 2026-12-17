@@ -1,5 +1,6 @@
 {
-  "source": "UN Global Platform and IMF PortWatch",
+  "source": "Sources: Kpler; UN Global Platform; IMF PortWatch (portwatch.imf.org).",
+  "citation_guidance": "https://portwatch.imf.org/pages/faqs",
   "dataset": "Daily_Ports_Data",
   "metadata": "https://www.arcgis.com/home/item.html?id=83b1bbc7b3354c5fb1f40673bb8f852e",
   "directory": "https://www.arcgis.com/home/item.html?id=acc668d199d1472abaaf2467133d4ca4",

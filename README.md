@@ -8,6 +8,8 @@ A result worth inspecting is **19 May to 23 June 2024**. Two large hulls appear 
 
 [Data sources, attribution and reuse conditions](data/README.md)
 
+**Port activity estimates.** Sources: Kpler; UN Global Platform; IMF PortWatch ([portwatch.imf.org](https://portwatch.imf.org/)).
+
 **[Read the complete IE421 project report](REPORT.md)** with annotated satellite images, methods, performance tables, forecast ledger and references.
 
 ![Rotterdam berth occupancy across nine overpasses](figures/timeline.png)
