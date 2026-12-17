@@ -25,3 +25,7 @@ python -m oilwatch.translation
 - The original and revised CNN experiments run separately from the Rotterdam dashboard. No external box is linked to a Rotterdam vessel or to a trading position. All exact-overlap checks are limited to integral translations with at least one common nonconstant 8 × 8 pixel window. Absence of a match does not guarantee geographic or temporal independence.
 
 See the [written analysis](../../REPORT.md) for limitations and full paired counts.
+
+## Reproducing Table 5c
+
+Rerun `python -m oilwatch.refined --offline --save` and `python -m oilwatch.paper` after populating the cache. The local metric file stores the aggregate breakdown under `usa.refined_reference_groups`. Use all 401 retained US patches and the revised model's Danish-calibrated cutoff. Each detection can match at most one reference at IoU ≥ 0.50 per patch. Group the resulting reference hits and misses by shorter side (≤6 pixels), center (within ±16 pixels of the patch center along both axes) and number of labeled vessels in the patch (one or more than one). Empty patches remain in the false-alarm analysis and supply no reference boxes for recall. Each contrast includes every reference once. The three contrasts describe overlapping samples.

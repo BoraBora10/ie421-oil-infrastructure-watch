@@ -124,3 +124,18 @@ def test_translation_uses_median_fill_and_no_wrapping():
     assert data.flatten().tolist() == [0, 1, 2, 3]
     with pytest.raises(ValueError):
         translate(data, 4)
+
+
+def test_reference_groups_assign_once_before_slicing():
+    # The same prediction overlaps both boxes at IoU >= 0.50, on opposite
+    # sides of both cutoffs. Re-matching within slices would double count it.
+    small = [77, 61, 83, 67]
+    large = [77, 60, 85, 68]
+    truth = {"a": [small, large], "b": [large], "empty": []}
+    emitted = {"a": [small], "b": [large], "empty": [large]}
+    groups = refined._reference_groups(list(truth), truth, emitted)
+    assert groups["short_le_6"] == groups["centered"] == {"matched": 1, "references": 1}
+    assert groups["short_gt_6"] == groups["off_center"] == {"matched": 1, "references": 2}
+    assert groups["single"] == {"matched": 1, "references": 1}
+    assert groups["multiple"] == {"matched": 1, "references": 2}
+    assert all(set(row) == {"matched", "references"} for row in groups.values())

@@ -141,6 +141,29 @@ def box_row(name, sample, score):
             f"{score['empty_false_alarm_patches']}/{sample['empty']}"]
 
 
+def us_recall(report):
+    """Render three overlapping views of the same full US reference sample."""
+    groups = report["refined_reference_groups"]
+    scores = report["refined"]
+    expected = (scores["tp"], scores["tp"] + scores["fn"])
+
+    def cell(key):
+        hits, n = groups[key]["matched"], groups[key]["references"]
+        return f"{hits}/{n} ({hits/n:.1%})" if n else "—"
+
+    rows = []
+    for label, first, second in [
+        ("Shorter side ≤6 px vs >6 px", "short_le_6", "short_gt_6"),
+        ("Centered vs off-center", "centered", "off_center"),
+        ("One vs multiple labeled vessels in patch", "single", "multiple"),
+    ]:
+        totals = tuple(groups[first][k] + groups[second][k] for k in ("matched", "references"))
+        if totals != expected:
+            raise ValueError(f"Subgroup counts disagree with full US evaluation for {label}")
+        rows.append([label, cell(first), cell(second)])
+    return table(["Reference groups", "First group", "Second group"], rows)
+
+
 def results(root, prices):
     base = root / "outputs"
     network = base / "network"
@@ -154,6 +177,7 @@ def results(root, prices):
         for method in ("refined", "original", "baseline"):
             rows.append(box_row(label + " " + method, subset["test"], subset[method]))
     out["refined"] = table(BOX_COLUMNS, rows)
+    out["us_recall"] = us_recall(improved["usa"])
     primary = read(base / "ships/metrics.json")
     single = read(base / "ships/single_thread/metrics.json")
     rows = []

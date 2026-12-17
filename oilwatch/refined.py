@@ -22,7 +22,7 @@ from torch.nn import functional as F
 
 from . import ship_boxes as original
 from .detection import vessels
-from .metrics import iou
+from .metrics import iou, match_boxes
 
 
 SEED = 2023
@@ -264,6 +264,27 @@ def _describe(ids, boxes, pairs):
     }
 
 
+def _reference_groups(ids, boxes, predictions):
+    """Describe recall after full-patch assignment. No coordinates or patch IDs are returned."""
+    groups = {k: {"matched": 0, "references": 0} for k in (
+        "short_le_6", "short_gt_6", "centered", "off_center", "single", "multiple"
+    )}
+    for sid in ids:
+        truth = boxes[sid]
+        matched = {i for i, _, _ in match_boxes(truth, predictions[sid], 0.50)}
+        for i, (x1, y1, x2, y2) in enumerate(truth):
+            cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+            centered = max(abs(cx - 64), abs(cy - 64)) <= 16
+            for key in (
+                "short_le_6" if min(x2 - x1, y2 - y1) <= 6 else "short_gt_6",
+                "centered" if centered else "off_center",
+                "single" if len(truth) == 1 else "multiple",
+            ):
+                groups[key]["references"] += 1
+                groups[key]["matched"] += int(i in matched)
+    return groups
+
+
 def _benchmark(ids, boxes, pairs, offsets, original_model, refined_model, old_threshold, new_threshold):
     """Evaluate frozen methods together, with no fitting on this pool."""
     area = np.ones((128, 128), dtype=bool)
@@ -282,6 +303,7 @@ def _benchmark(ids, boxes, pairs, offsets, original_model, refined_model, old_th
     )
     return {
         "test": _describe(ids, boxes, pairs),
+        "refined_reference_groups": _reference_groups(ids, boxes, predictions["refined"]),
         "reference_pairs_over_nms": sum(
             iou(a, b) > 0.3 for sid in ids for a, b in combinations(boxes[sid], 2)
         ),

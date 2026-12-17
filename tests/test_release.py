@@ -55,3 +55,19 @@ def test_saved_paper_matches_experiment_tables():
                                     m["denmark"]["test"], m["usa"]["test"])]
     assert len(set.union(*sets)) == sum(map(len, sets))
     assert (m["denmark"]["refined"]["tp"], m["usa"]["refined"]["tp"]) == (36, 104)
+    groups = m["usa"]["refined_reference_groups"]
+    assert {k: (v["matched"], v["references"]) for k, v in groups.items()} == {
+        "short_le_6": (19, 196), "short_gt_6": (85, 382),
+        "centered": (87, 343), "off_center": (17, 235),
+        "single": (74, 192), "multiple": (30, 386),
+    }
+
+
+def test_us_recall_reconciles_with_full_sample():
+    groups = {name: {"matched": 0, "references": 0}
+              for name in ("short_le_6", "short_gt_6", "centered", "off_center", "single", "multiple")}
+    sample = {"refined": {"tp": 0, "fn": 0}, "refined_reference_groups": groups}
+    assert paper.us_recall(sample).count("—") == 6
+    groups["single"]["references"] = 1
+    with pytest.raises(ValueError, match="disagree"):
+        paper.us_recall(sample)

@@ -274,6 +274,20 @@ An earlier run had already scored these same 60 Danish and 578 US boxes. It trai
 
 Using one representative for each of the 324 US components retained 391 boxes. Revised F1 was 0.324 versus 0.200 for the matched original. Fully contained overlapping annotations disagreed 22 times in the larger US evaluation sample. Detection agreement with a label export is an imperfect measure of vessel presence.
 
+**Where US recall fell.** The revised model missed a larger share of small, off-center and multiple-vessel examples. Each row below divides the same 578 US reference boxes in two. The rows overlap, so these descriptive differences cannot isolate the effect of any one factor. No exact pixel overlap was detected across retained partitions. Independence of the underlying acquisitions remains unverified.
+
+<!-- us_recall -->
+
+| Reference groups | First group | Second group |
+| --- | --- | --- |
+| Shorter side ≤6 px vs >6 px | 19/196 (9.7%) | 85/382 (22.3%) |
+| Centered vs off-center | 87/343 (25.4%) | 17/235 (7.2%) |
+| One vs multiple labeled vessels in patch | 74/192 (38.5%) | 30/386 (7.8%) |
+
+<!-- /us_recall -->
+
+*Table 5c. Matches divided by reference boxes at IoU ≥ 0.50. We assigned detections one-to-one within each full patch before grouping. Centered means the reference center lies within 16 pixels of the patch center on both axes. Each row accounts for all 104 matches.*
+
 **Center bias.** In DEN/train, 267/289 positive patches have a box center within 16 pixels of the image center on both axes. As a development diagnostic, we selected 80 calibration patches where all 83 boxes would remain fully in view, including 26 empty patches. Translating the imagery and labels by 16 pixels horizontally, filling exposed columns with per-channel medians, gave F1 of 0.492 left and 0.500 right versus 0.504 without translation. This checks a modest displacement. It does not simulate unrestricted coastal search.
 
 ![Confidence calibration curves and performance by evaluation pool](figures/detectors.png)
