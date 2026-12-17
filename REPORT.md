@@ -566,6 +566,6 @@ python -m oilwatch.optical_audit --run outputs/optical/replay
 python -m oilwatch.optical_score --run outputs/optical/replay
 ```
 
-A first command-line save attempt failed at the final rename because the path class had not been imported. The corrected save path now has regression tests covering replacement of the selected report and preservation of unrelated files. Two complete matched runs produced byte-identical results on this machine.
+A first command-line save attempt failed at the final rename because the path class had not been imported. The corrected save path now has regression tests covering replacement of the selected report and preservation of unrelated files. Two complete runs of the matched Danish/US detector comparison in Section 5.5 produced byte-identical results on this machine.
 
 The root README describes the configuration files, source adapters, optional dependencies and safe update workflow. The numerical tables are generated between marked sections of this report. Refreshing tables after a changed experiment requires a corresponding review of the narrative.
