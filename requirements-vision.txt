@@ -1,0 +1,4 @@
+# Whole-image CNN and labeled patch experiments, in addition to the base requirements
+-r requirements.txt
+torch==2.10.0
+pyarrow==23.0.1

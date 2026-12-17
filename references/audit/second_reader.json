@@ -1,0 +1,180 @@
+{
+  "S2B_31UET_20230403_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        167,
+        169,
+        199,
+        188
+      ],
+      [
+        215,
+        179,
+        232,
+        206
+      ],
+      [
+        245,
+        163,
+        259,
+        191
+      ]
+    ],
+    "note": "Red hull at West, lower-contrast green hull at Inner and white hull at Outer. A short bright streak north of West is separate."
+  },
+  "S2B_31UET_20230430_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        170,
+        172,
+        195,
+        187
+      ]
+    ],
+    "note": "One pale hull aligned with West. Water is clear on both sides of the Inner and Outer pier."
+  },
+  "S2B_31UET_20230513_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        168,
+        170,
+        198,
+        188
+      ],
+      [
+        216,
+        180,
+        230,
+        202
+      ],
+      [
+        245,
+        164,
+        259,
+        190
+      ]
+    ],
+    "note": "Red hulls at West and Inner and a pale hull at Outer. Thin haze softens the ends of the Outer hull, but all three are visible."
+  },
+  "S2A_31UET_20230518_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        169,
+        170,
+        199,
+        188
+      ]
+    ],
+    "note": "One red hull at West. The narrow curved white streak beside it is excluded. Inner and Outer are clear."
+  },
+  "S2B_31UET_20230609_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        170,
+        171,
+        195,
+        186
+      ],
+      [
+        213,
+        175,
+        231,
+        205
+      ]
+    ],
+    "note": "Red hull at West and broad white hull at Inner. A narrow bright feature about 14 pixels long overlaps the Outer pier head. Its identity is uncertain and it is too small to count as a large hull."
+  },
+  "S2A_31UET_20230624_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        168,
+        169,
+        198,
+        187
+      ],
+      [
+        214,
+        176,
+        231,
+        207
+      ]
+    ],
+    "note": "Red hull at West and green hull at Inner. Narrow marks alongside both hulls are separate. A red hull farther north lies outside Outer."
+  },
+  "S2A_31UET_20230707_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        171,
+        171,
+        194,
+        185
+      ],
+      [
+        213,
+        175,
+        232,
+        206
+      ]
+    ],
+    "note": "Bright hulls at West and Inner are distinct despite patchy haze. Outer is clear. The red hull southeast of the pier is outside the zones."
+  },
+  "S2A_31UET_20230717_0_L2A": {
+    "status": "cloudy",
+    "boxes": [],
+    "note": "Dense cloud hides Inner and much of Outer. Patchy cloud also prevents a reliable assessment of West."
+  },
+  "S2B_31UET_20230808_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        168,
+        170,
+        197,
+        188
+      ]
+    ],
+    "note": "Long green hull at West with smaller bright marks alongside it. Inner and Outer are clear. The red hull north of Outer is outside the zone."
+  },
+  "S2B_31UET_20230821_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        213,
+        176,
+        232,
+        206
+      ]
+    ],
+    "note": "Broad white hull at Inner. A faint narrow trail extends north of the hull. West and Outer are clear."
+  },
+  "S2A_31UET_20230905_0_L2A": {
+    "status": "empty",
+    "boxes": [],
+    "note": "Open water around the fixed pier arms at West, Inner and Outer. The vessel south of the berths is outside all three zones."
+  },
+  "S2B_31UET_20230927_0_L2A": {
+    "status": "reviewed",
+    "boxes": [
+      [
+        170,
+        172,
+        194,
+        186
+      ],
+      [
+        245,
+        164,
+        259,
+        191
+      ]
+    ],
+    "note": "Pale hull at West and red and white hull at Outer. Inner has only the pier arm and open water."
+  }
+}

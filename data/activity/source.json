@@ -1,0 +1,115 @@
+{
+  "source": "UN Global Platform and IMF PortWatch",
+  "dataset": "Daily_Ports_Data",
+  "metadata": "https://www.arcgis.com/home/item.html?id=83b1bbc7b3354c5fb1f40673bb8f852e",
+  "directory": "https://www.arcgis.com/home/item.html?id=acc668d199d1472abaaf2467133d4ca4",
+  "terms": "https://www.imf.org/en/about/copyright-and-terms",
+  "retrieved_utc": "2026-12-17",
+  "transformation": "Summed portcalls_tanker by portid and UTC calendar month. Checked daily row counts and non-null counts against calendar days. Site names mapped to the IMF port directory.",
+  "vintage": "Retrospective. No historical vintages or publication timestamps reconstructed.",
+  "file": "tanker_calls.csv",
+  "sha256": "e6e5b003051072eba7abb3a910ce9594e1022ea40310666bca9c24749db319ea",
+  "port_months": 336,
+  "ports": {
+    "augusta": {
+      "portid": "port80",
+      "portname": "Augusta",
+      "ISO3": "ITA",
+      "lat": 37.19392264,
+      "lon": 15.1839322
+    },
+    "bilbao": {
+      "portid": "port1038",
+      "portname": "Bilbao",
+      "ISO3": "ESP",
+      "lat": 43.34131008,
+      "lon": -3.045961217
+    },
+    "ceyhan": {
+      "portid": "port162",
+      "portname": "Botas",
+      "ISO3": "TUR",
+      "lat": 36.87671576,
+      "lon": 35.91857273
+    },
+    "fawley": {
+      "portid": "port342",
+      "portname": "Fawley",
+      "ISO3": "GBR",
+      "lat": 50.83981228,
+      "lon": -1.355244911
+    },
+    "fos": {
+      "portid": "port351",
+      "portname": "Fos",
+      "ISO3": "FRA",
+      "lat": 43.4375649,
+      "lon": 4.887000029
+    },
+    "gdansk": {
+      "portid": "port380",
+      "portname": "Gdansk",
+      "ISO3": "POL",
+      "lat": 54.37579704,
+      "lon": 18.69364423
+    },
+    "genoa": {
+      "portid": "port387",
+      "portname": "Genova",
+      "ISO3": "ITA",
+      "lat": 44.41310049,
+      "lon": 8.858680068
+    },
+    "gothenburg": {
+      "portid": "port408",
+      "portname": "Göteborg",
+      "ISO3": "SWE",
+      "lat": 57.70859887,
+      "lon": 11.88959944
+    },
+    "huelva": {
+      "portid": "port483",
+      "portname": "Huelva",
+      "ISO3": "ESP",
+      "lat": 37.19312891,
+      "lon": -6.914657869
+    },
+    "le_havre": {
+      "portid": "port985",
+      "portname": "Le Havre",
+      "ISO3": "FRA",
+      "lat": 49.47206132,
+      "lon": 0.209381547
+    },
+    "sines": {
+      "portid": "port1200",
+      "portname": "Sines",
+      "ISO3": "PRT",
+      "lat": 37.95680932,
+      "lon": -8.83041637
+    },
+    "tarragona": {
+      "portid": "port1277",
+      "portname": "Tarragona",
+      "ISO3": "ESP",
+      "lat": 41.10257906,
+      "lon": 1.202306235
+    },
+    "trieste": {
+      "portid": "port1318",
+      "portname": "Trieste",
+      "ISO3": "ITA",
+      "lat": 45.62262646,
+      "lon": 13.7898372
+    },
+    "wilhelmshaven": {
+      "portid": "port1396",
+      "portname": "Wilhelmshaven",
+      "ISO3": "DEU",
+      "lat": 53.58031398,
+      "lon": 8.124443685
+    }
+  },
+  "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query?f=json&where=portid+IN+%28%27port80%27%2C%27port1038%27%2C%27port162%27%2C%27port342%27%2C%27port351%27%2C%27port380%27%2C%27port387%27%2C%27port408%27%2C%27port483%27%2C%27port985%27%2C%27port1200%27%2C%27port1277%27%2C%27port1318%27%2C%27port1396%27%29+AND+year+IN+%282023%2C2024%29&groupByFieldsForStatistics=portid%2Cyear%2Cmonth&outStatistics=%5B%7B%22statisticType%22%3A%22sum%22%2C%22onStatisticField%22%3A%22portcalls_tanker%22%2C%22outStatisticFieldName%22%3A%22tankers%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22portcalls_tanker%22%2C%22outStatisticFieldName%22%3A%22reported%22%7D%2C%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22day%22%2C%22outStatisticFieldName%22%3A%22days%22%7D%5D&returnGeometry=false",
+  "response_sha256": "a689f6e18e61abf8b38a61d41c1ce8d390da04741a48accbb4374a8aba287757"
+}

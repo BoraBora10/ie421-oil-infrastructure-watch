@@ -1,0 +1,29 @@
+# Local data and reproducible products
+/data/cache/
+/outputs/
+/.scratch/
+/.oilwatch-*/
+/.pytest_cache/
+__pycache__/
+*.py[cod]
+*.tif
+*.tiff
+*.jp2
+*.npz
+*.SAFE/
+*.zip
+.venv/
+.env
+.env.*
+.DS_Store
+# Local-only model inputs, checkpoints and source exports
+*.parquet
+*.npy
+*.pt
+*.pth
+*.onnx
+*.safetensors
+/data/ships/*
+!/data/ships/README.md
+!/data/ships/images.json
+!/data/ships/refined_hashes.json

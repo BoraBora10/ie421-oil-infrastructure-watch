@@ -1,0 +1,68 @@
+{
+  "slug": "tarragona",
+  "name": "Tarragona",
+  "location": "Spain",
+  "grid": {
+    "tile": "31TCF",
+    "epsg": 32631,
+    "origin": [
+      300000,
+      4600020
+    ]
+  },
+  "window": [
+    4826,
+    4934,
+    168,
+    168
+  ],
+  "berths": {
+    "A": [
+      [
+        64,
+        75
+      ],
+      [
+        74,
+        65
+      ],
+      [
+        103,
+        94
+      ],
+      [
+        93,
+        104
+      ]
+    ]
+  },
+  "geometry_version": 1,
+  "anchor": "S2A_31TCF_20220716_0_L2A",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_31TCF_20220716_0_L2A",
+  "scenes": [
+    "S2B_31TCF_20230107_0_L2A",
+    "S2A_31TCF_20230201_0_L2A",
+    "S2A_31TCF_20230303_0_L2A",
+    "S2A_31TCF_20230412_0_L2A",
+    "S2B_31TCF_20230510_0_L2A",
+    "S2A_31TCF_20230624_0_L2A",
+    "S2B_31TCF_20230719_0_L2A",
+    "S2A_31TCF_20230823_0_L2A",
+    "S2A_31TCF_20230922_0_L2A",
+    "S2A_31TCF_20231009_0_L2A",
+    "S2B_31TCF_20231106_0_L2A",
+    "S2B_31TCF_20231223_0_L2A",
+    "S2B_31TCF_20240112_0_L2A",
+    "S2A_31TCF_20240229_0_L2A",
+    "S2B_31TCF_20240312_0_L2A",
+    "S2A_31TCF_20240416_0_L2A",
+    "S2B_31TCF_20240511_0_L2A",
+    "S2B_31TCF_20240613_0_L2A",
+    "S2B_31TCF_20240723_0_L2A",
+    "S2B_31TCF_20240809_0_L2A",
+    "S2B_31TCF_20240928_0_L2A",
+    "S2A_31TCF_20241013_0_L2A",
+    "S2B_31TCF_20241127_0_L2A",
+    "S2B_31TCF_20241220_0_L2A"
+  ]
+}

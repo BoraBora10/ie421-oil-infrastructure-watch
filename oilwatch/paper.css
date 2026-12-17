@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+html{background:#e7eeed;color:#162f3a;font:17px/1.63 Georgia,serif}
+main{background:#fff;max-width:1070px;margin:2vw auto;padding:6%;border-top:10px solid #0a6d64}
+h1,h2,h3,h4,figcaption,table,blockquote,pre,code{font-family:system-ui,sans-serif}
+h1{font-size:clamp(32px,5vw,60px);line-height:1.06;letter-spacing:-.045em;margin:.2em 0 .5em}
+h2{color:#05635b;font-size:1.7em;line-height:1.18;letter-spacing:-.03em;margin:1.65em 0 .5em;border-top:1px solid #cedddb;padding-top:.8em}
+h3{line-height:1.2;margin:1.6em 0 .6em}
+p,ol,ul{max-width:83ch}
+blockquote{border-left:4px solid #b05b1b;margin:1.25em 0;padding:1em 1.35em;background:#f9f4eb;font-size:.94em}
+blockquote p{margin:0}
+figure{margin:1.6em auto}img{display:block;max-width:100%;max-height:90vh;object-fit:contain;margin:auto}
+figcaption{margin:.7em 0 1.4em;color:#455f68;font-size:.84em}
+table{font-variant-numeric:tabular-nums;font-size:.82em;width:100%;border-collapse:collapse;line-height:1.35;margin:1em 0}
+td,th{padding:.55em .4em;text-align:right;border-bottom:1px solid #dce5e3}
+td:first-child,th:first-child{text-align:left}
+thead{background:#113c45;color:white}tbody tr:nth-child(even){background:#f1f6f4}
+a{color:#00655f;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,monospace;font-size:.91em;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:#eef4f3;padding:1em;line-height:1.5}
+@media screen and (max-width:790px){html{font-size:16px}main{margin:0;padding:5%}table{display:block;overflow-x:auto;white-space:nowrap}img{max-height:none}}
+@page{size:A4;margin:15mm 16mm}
+@media print{
+ html,main{background:white;font-size:10.6pt;line-height:1.42;margin:0;padding:0;max-width:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ h1{font-size:30pt;margin-top:8mm}h2{font-size:17pt}h3{font-size:13pt}
+ p,li{orphans:3;widows:3}h1,h2,h3,h4{break-after:avoid}
+ table{font-size:8pt}th,td{padding:.45em .34em}
+ figure,table,tr,blockquote,pre{break-inside:avoid}
+ figure img{max-height:214mm}figcaption{font-size:9pt}
+ a{text-decoration:none}
+}

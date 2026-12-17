@@ -1,0 +1,68 @@
+{
+  "slug": "bilbao",
+  "name": "Bilbao",
+  "location": "Spain",
+  "grid": {
+    "tile": "30TVP",
+    "epsg": 32630,
+    "origin": [
+      399960,
+      4900020
+    ]
+  },
+  "window": [
+    9114,
+    9754,
+    168,
+    168
+  ],
+  "berths": {
+    "A": [
+      [
+        72,
+        103
+      ],
+      [
+        64,
+        93
+      ],
+      [
+        97,
+        66
+      ],
+      [
+        105,
+        76
+      ]
+    ]
+  },
+  "geometry_version": 1,
+  "anchor": "S2A_30TVP_20220712_0_L2A",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30TVP_20220712_0_L2A",
+  "scenes": [
+    "S2B_30TVP_20230103_0_L2A",
+    "S2B_30TVP_20230215_0_L2A",
+    "S2B_30TVP_20230317_0_L2A",
+    "S2A_30TVP_20230408_0_L2A",
+    "S2B_30TVP_20230503_0_L2A",
+    "S2B_30TVP_20230602_0_L2A",
+    "S2A_30TVP_20230710_0_L2A",
+    "S2B_30TVP_20230811_0_L2A",
+    "S2B_30TVP_20230930_0_L2A",
+    "S2B_30TVP_20231010_0_L2A",
+    "S2A_30TVP_20231117_0_L2A",
+    "S2A_30TVP_20231224_0_L2A",
+    "S2B_30TVP_20240131_0_L2A",
+    "S2B_30TVP_20240217_0_L2A",
+    "S2B_30TVP_20240308_0_L2A",
+    "S2A_30TVP_20240412_0_L2A",
+    "S2A_30TVP_20240502_0_L2A",
+    "S2A_30TVP_20240624_0_L2A",
+    "S2B_30TVP_20240719_0_L2A",
+    "S2A_30TVP_20240810_0_L2A",
+    "S2B_30TVP_20240914_0_L2A",
+    "S2B_30TVP_20241024_0_L2A",
+    "S2A_30TVP_20241128_0_L2A",
+    "S2A_30TVP_20241228_0_L2A"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "S2A_31UET_20240429_0_L2A": {
+    "status": "empty",
+    "boxes": [],
+    "note": "AI visual review of raw RGB. All three monitored berths are visible and clear of large hulls. Channel traffic is outside the study area."
+  },
+  "S2A_31UET_20240519_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[168, 171, 198, 188], [213, 176, 232, 207]],
+    "note": "AI visual review of raw RGB. Two red-orange hulls, one at West and one at Inner."
+  },
+  "S2B_31UET_20240623_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[168, 170, 198, 188], [245, 163, 260, 191]],
+    "note": "AI visual review of raw RGB. Red hull at West and white hull at Outer. A third red and white hull near pixel (234, 136) lies north of Outer, outside all three monitored polygons."
+  },
+  "S2A_31UET_20240728_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[167, 169, 199, 188]],
+    "note": "AI visual review of raw RGB. One long orange hull at West. Fixed jetty arms visible at Inner and Outer."
+  },
+  "S2B_31UET_20240805_0_L2A": {
+    "status": "cloudy",
+    "boxes": [],
+    "note": "AI visual review of raw RGB. Cloud and shadow obscure portions of the berths. Occupancy unknown."
+  },
+  "S2A_31UET_20240807_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[170, 171, 195, 186], [213, 177, 232, 206]],
+    "note": "AI visual review of raw RGB. A bright orange hull at West and a larger red hull at Inner."
+  },
+  "S2B_31UET_20240812_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[170, 171, 195, 186], [217, 181, 230, 202]],
+    "note": "AI visual review of raw RGB. Red-orange hulls at West and Inner. Small craft and wakes excluded."
+  },
+  "S2B_31UET_20240921_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[214, 178, 231, 206], [245, 163, 260, 191]],
+    "note": "AI visual review of raw RGB. Two distinct green hulls, one at Inner and one at Outer."
+  },
+  "S2B_31UET_20241004_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[214, 178, 232, 206]],
+    "note": "AI visual review of raw RGB. One blue hull at Inner. The dark shadow beyond the northern end of the vessel is excluded."
+  },
+  "S2B_31UET_20250412_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[245, 163, 259, 191]],
+    "note": "AI visual review of raw RGB. A red and white hull at Outer. A vessel in the northern channel lies outside the berth polygons."
+  },
+  "S2B_31UET_20250512_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[171, 172, 195, 186], [213, 176, 232, 206], [245, 163, 259, 191]],
+    "note": "AI visual review of raw RGB. A faint green hull at West, a bright white hull at Inner and a red and white hull at Outer. Channel traffic excluded."
+  },
+  "S2C_31UET_20250616_0_L2A": {
+    "status": "empty",
+    "boxes": [],
+    "note": "AI visual review of raw RGB. Water texture varies, but all three berth faces are visible and clear of large hulls. A short white shape at the northern jetty arm is outside the zones."
+  },
+  "S2C_31UET_20250703_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[171, 172, 194, 185]],
+    "note": "AI visual review of raw RGB. One red hull at West. Clouds cover much of the tank field and approach the northern edge of Outer, but all three berth faces remain visible."
+  },
+  "S2B_31UET_20250810_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[168, 170, 198, 188]],
+    "note": "AI visual review of raw RGB. One low-contrast blue-green hull at West. Both sides of the southern jetty are clear."
+  },
+  "S2C_31UET_20250901_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[171, 172, 194, 185], [216, 181, 230, 203]],
+    "note": "AI visual review of raw RGB. Two red hulls at West and Inner. A third white hull at the northern jetty arm lies outside all three monitored zones."
+  }
+}

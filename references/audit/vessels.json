@@ -1,0 +1,62 @@
+{
+  "S2B_31UET_20230403_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[167, 169, 199, 188], [215, 179, 231, 206], [245, 163, 260, 191]],
+    "note": "One large hull at each berth. The thin trail west of the red hull is excluded."
+  },
+  "S2B_31UET_20230430_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[170, 173, 195, 187]],
+    "note": "One pale hull at West. Only fixed pier features are visible at Inner and Outer."
+  },
+  "S2B_31UET_20230513_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[168, 170, 198, 188], [216, 180, 230, 202], [245, 166, 258, 190]],
+    "note": "Three hulls remain distinguishable despite haze. The vessel south of West is outside the berth."
+  },
+  "S2A_31UET_20230518_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[169, 170, 199, 188]],
+    "note": "One red hull at West. The curved bright trail beside it is excluded."
+  },
+  "S2B_31UET_20230609_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[170, 171, 195, 186], [213, 176, 231, 205]],
+    "note": "Large hulls at West and Inner. The narrow white feature at the Outer pier is only about 13 pixels long and is excluded."
+  },
+  "S2A_31UET_20230624_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[168, 170, 198, 187], [214, 177, 231, 206]],
+    "note": "Large hulls at West and Inner. The vessel farther north is outside Outer."
+  },
+  "S2A_31UET_20230707_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[172, 172, 194, 184], [213, 175, 232, 205]],
+    "note": "Two pale hulls at West and Inner. Channel traffic to the east is outside the berths."
+  },
+  "S2A_31UET_20230717_0_L2A": {
+    "status": "cloudy",
+    "boxes": [],
+    "note": "Cloud obscures all three berths. Occupancy cannot be assessed."
+  },
+  "S2B_31UET_20230808_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[168, 170, 197, 188]],
+    "note": "One green hull at West. The red and white hull farther north is outside Outer."
+  },
+  "S2B_31UET_20230821_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[213, 176, 232, 206]],
+    "note": "One bright hull at Inner. West and Outer are clear."
+  },
+  "S2A_31UET_20230905_0_L2A": {
+    "status": "empty",
+    "boxes": [],
+    "note": "All three berths are visible and clear of large hulls. The vessel to the south is in the channel."
+  },
+  "S2B_31UET_20230927_0_L2A": {
+    "status": "reviewed",
+    "boxes": [[170, 172, 194, 186], [245, 164, 259, 191]],
+    "note": "One pale hull at West and one red and white hull at Outer. Inner is clear."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "slug": "gothenburg",
+  "name": "Gothenburg",
+  "location": "Sweden",
+  "grid": {
+    "tile": "33VUE",
+    "epsg": 32633,
+    "origin": [
+      300000,
+      6500040
+    ]
+  },
+  "window": [
+    770,
+    10128,
+    168,
+    168
+  ],
+  "berths": {
+    "A": [
+      [
+        80,
+        107
+      ],
+      [
+        68,
+        101
+      ],
+      [
+        87,
+        62
+      ],
+      [
+        99,
+        68
+      ]
+    ]
+  },
+  "geometry_version": 1,
+  "anchor": "S2A_33VUE_20220812_0_L2A",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_33VUE_20220812_0_L2A",
+  "scenes": [
+    "S2B_33VUE_20230114_0_L2A",
+    "S2A_33VUE_20230221_0_L2A",
+    "S2B_33VUE_20230305_0_L2A",
+    "S2A_33VUE_20230402_0_L2A",
+    "S2A_33VUE_20230512_0_L2A",
+    "S2B_33VUE_20230606_0_L2A",
+    "S2A_33VUE_20230708_0_L2A",
+    "S2A_33VUE_20230827_0_L2A",
+    "S2B_33VUE_20230904_0_L2A",
+    "S2B_33VUE_20231004_0_L2A",
+    "S2A_33VUE_20231125_0_L2A",
+    "S2B_33VUE_20231223_0_L2A",
+    "S2A_33VUE_20240107_1_L2A",
+    "S2A_33VUE_20240203_0_L2A",
+    "S2A_33VUE_20240317_0_L2A",
+    "S2A_33VUE_20240403_0_L2A",
+    "S2B_33VUE_20240521_0_L2A",
+    "S2A_33VUE_20240625_0_L2A",
+    "S2B_33VUE_20240720_0_L2A",
+    "S2A_33VUE_20240831_0_L2A",
+    "S2B_33VUE_20240905_0_L2A",
+    "S2A_33VUE_20241003_0_L2A",
+    "S2A_33VUE_20241122_1_L2A",
+    "S2A_33VUE_20241209_0_L2A"
+  ]
+}

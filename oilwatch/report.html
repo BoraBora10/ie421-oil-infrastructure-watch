@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@SITE@@ · Sentinel-2 visual audit</title>
+<style>
+:root {color-scheme: light; --ink:#122f39; --muted:#48616a; --teal:#00695e; --line:#c7d5d0; --mint:#60ffd2; --gold:#ffcb52}
+* {box-sizing:border-box}
+body {margin:0; background:#f7f7f2; color:var(--ink); font:16px/1.5 'Inter',system-ui,sans-serif; font-variant-numeric:tabular-nums}
+main {max-width:1420px; margin:auto; padding:40px 4vw 50px}
+header, .bar, nav, .controls {display:flex; align-items:center; flex-wrap:wrap; gap:12px}
+header, .bar {justify-content:space-between}
+header {padding-bottom:20px; border-bottom:2px solid var(--ink)}
+h1,h2,h3,p,figure {margin:0}
+h1 {font-size:clamp(28px,3.7vw,52px); letter-spacing:-.045em; line-height:1.16; margin:7px 0}
+h2 {font-size:26px; letter-spacing:-.03em; line-height:1.3}
+h3 {font-size:18px; margin-top:24px}
+section {margin-top:28px}
+p {color:var(--muted); max-width:95ch}
+.eyebrow {font-size:12px; font-weight:750; color:var(--teal); letter-spacing:.14em; text-transform:uppercase}
+a {color:var(--teal); text-underline-offset:4px}
+button, select {font:inherit; font-size:14px; font-weight:600; border-radius:5px; border:1px solid #adc3bd; background:#fff; color:var(--ink); padding:8px 12px}
+select {max-width:100%}
+button {cursor:pointer}
+button:disabled {opacity:.4; cursor:default}
+button[aria-pressed=true] {background:var(--ink); border-color:var(--ink); color:white}
+:focus-visible {outline:3px solid #b44c12; outline-offset:3px}
+label {display:inline-flex; gap:5px; align-items:center; font-size:14px; cursor:pointer}
+input {accent-color:var(--teal)}
+.views {display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:14px 0}
+figure {background:var(--ink); color:white; border-radius:8px; overflow:hidden}
+figure .bar {padding:13px 16px; font-size:14px; gap:6px}
+figure select {color:white; background:#1d424a; border-color:#688087}
+figure p {color:#d2e2de; padding:0 16px 14px; font-size:13px}
+canvas {display:block; width:100%; height:auto; background:#10292e}
+.key {font-weight:600; display:inline-flex; align-items:center; gap:6px}
+.key::before {content:""; width:14px; height:10px; border:2px solid currentColor; display:inline-block}
+.keys {display:flex; align-items:center; flex-wrap:wrap; gap:18px; padding:10px 16px 13px; font-size:13px; color:white; background:var(--ink); border-radius:5px}
+.keys span:nth-child(1) {color:var(--mint)}
+.keys span:nth-child(2) {color:var(--gold)}
+.keys span:nth-child(3) {color:#ff99dc}
+.keys span:nth-child(3)::before {border-style:dashed}
+.keys span:nth-child(4) {color:#c5d1d4}
+.keys span:nth-child(5) {color:#ff9a6d}
+.keys span:last-child {margin-left:auto}
+small, .note {display:block; margin:10px 0; color:var(--muted); font-size:14px}
+.note[hidden] {display:none}
+.table {overflow:auto; margin:13px 0 10px}
+table {width:100%; border-collapse:collapse; text-align:right; font-size:14px; white-space:nowrap; background:white}
+td,th {padding:10px 13px; border-bottom:1px solid #d9e2de}
+th {font-weight:600}
+thead {background:#e5ece7}
+th:first-child,td:first-child {text-align:left}
+td.na {color:#566871; background:#e2e7e7}
+td.on {background:#ffedc4; color:#503500; font-weight:650}
+td.up {background:#d1eee4; color:#064f3d; font-weight:650}
+td.down {background:#fae6d8; color:#824018; font-weight:650}
+td button {border:0; color:var(--teal); padding:0; background:none; text-decoration:underline; text-underline-offset:3px}
+summary {cursor:pointer; font-weight:650; padding:12px 0}
+details, footer {margin-top:24px; border-top:1px solid var(--line)}
+footer {padding:20px 0; font-size:14px; color:var(--muted)}
+.links {display:flex; gap:8px 18px; flex-wrap:wrap; font-size:14px; font-weight:600}
+.callout {border-left:4px solid var(--teal); padding:12px 18px; background:#e8efe9; margin:18px 0; max-width:none; color:var(--ink)}
+@media(max-width:820px) {.views {grid-template-columns:1fr} main{padding:22px 4vw}.keys span:last-child{margin-left:0}.bar {gap:10px}}
+@media print {main{padding:0}body{font-size:12px}nav,.controls{display:none}.views{grid-template-columns:1fr 1fr}section,figure,table{break-inside:avoid}td,th{padding:4px;font-size:11px}*{print-color-adjust:exact}}
+</style>
+<main>
+<header>
+  <div><div class="eyebrow">IE421 visual audit &nbsp; / &nbsp; @@LOCATION@@ &nbsp; / &nbsp; Sentinel-2 L2A</div>
+  <h1>@@SITE@@</h1>
+  <p>Storage tank detection and large-vessel occupancy in three surveyed berth zones</p></div>
+  <nav id="series" aria-label="Observation set"></nav>
+</header>
+<noscript>Open before_after.png, timeline.png and berth_series.png for the static figures. This interactive report needs JavaScript.</noscript>
+<section>
+  <div class="bar">
+    <h2>Compare observations</h2>
+    <div class="controls">
+      <label><input id="boxes" type="checkbox" checked> Detections</label>
+      <label><input id="refs" type="checkbox"> References</label>
+      <label><input id="mask" type="checkbox" checked> Quality mask</label>
+      <label><input id="clip" type="checkbox"> RGB clipping</label>
+    </div>
+  </div>
+  <div class="views">
+    <figure><div class="bar"><select id="left" aria-label="Left date"></select><strong id="leftCount"></strong></div>
+    <canvas id="leftMap" aria-label="Left observation"></canvas><div class="bar" id="leftZones"></div><p id="leftStatus"></p></figure>
+    <figure><div class="bar"><select id="right" aria-label="Right date"></select><strong id="rightCount"></strong></div>
+    <canvas id="rightMap" aria-label="Right observation"></canvas><div class="bar" id="rightZones"></div><p id="rightStatus"></p></figure>
+  </div>
+  <div class="keys"><span class="key">Tank candidate</span><span class="key">Large hull</span><span class="key">Eligible reference</span><span class="key">Masked</span><span class="key">Clipped</span><span>North up &nbsp; · &nbsp; 10 m/px &nbsp; · &nbsp; White dashes mark search zones</span></div>
+  <p id="refHelp" class="note" hidden>Pink dashes show reference boxes in usable areas. A reviewed empty berth has no pink box. Excluded berths contribute neither a positive nor a negative label. With both layers on, circles mark missed map references and unmatched tank detections at IoU 0.50.</p>
+  <p class="note">Each view shows the same 3.04 × 2.40 km crop. A visible hull near an oil facility cannot establish tanker type, cargo, identity or capacity. Zero means no candidate passed the detector.</p>
+  <div class="links" id="links"></div>
+</section>
+<section>
+  <h2>Activity by date</h2>
+  <p class="note">Select a date to compare it with the preceding observation. N/A means insufficient coverage. Any unavailable berth withholds the total.</p>
+  <div class="table" id="timeline"></div>
+  <p id="switches" class="callout"></p>
+</section>
+<section>
+  <h2>How well do the boxes match?</h2>
+  <p id="scope" class="note"></p>
+  <div class="table" id="metrics"></div>
+  <p class="note">Each match requires one box of the same class on the same date with intersection over union (IoU) ≥ 0.50. Mean IoU covers matches only. The last column repeats F1 at 0.75.</p>
+  <p class="note" id="tankAudit"></p>
+  <p class="note" id="sample"></p>
+  <p class="callout">The 39 OpenStreetMap footprints recur across dates. An AI reviewer marked hulls visually. The repository lacks a dated, independent human benchmark and a verifiable record of reviewer blinding or when detector settings were frozen. Tanker classification and physical infrastructure-change accuracy remain unmeasured.</p>
+  <h3>Adjacent observations</h3>
+  <div id="temporal" class="table"></div>
+  <p class="note" id="zones"></p>
+  <p class="note" id="persistence"></p><p class="note" id="readers"></p>
+  <div class="table" id="spatial"></div>
+  <p class="note">Gained and lost refer to changes in detections within one zone. An asterisk marks a detector-only comparison without usable reference labels at both endpoints.</p>
+  <p class="note">Tank repeatability measures boxes that matched across two dates, including any repeated errors. An unmatched box can reflect glare, shadow or image alignment. A mismatch touching masked or clipped pixels on either date is withheld from review flags. Physical changes require independent evidence.</p>
+</section>
+<details>
+  <summary>Quality by crop, tank area and berth</summary>
+  <p class="note">The local coverage test requires at least 95% usable pixels per area. It excludes SCL 0–3 and 7–11 and all-black RGB. SCL comes from a 20 m grid. Fully white display pixels are a subset of clipping and may still define roof shapes. Tile cloud cover describes the entire source tile.</p>
+  <div class="table" id="quality"></div>
+</details>
+<details>
+  <summary>Controlled spatial stress tests • synthetic images</summary>
+  <p id="stressHelp" class="note"></p>
+  <div class="table" id="stress"></div>
+</details>
+<footer>Contains modified Copernicus Sentinel data (2023–2025) &nbsp; · &nbsp; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors, ODbL</a> &nbsp; · &nbsp; <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Sentinel-2 COG archive</a></footer>
+</main>
+<script type="application/json" id="payload">@@JSON@@</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {site,series,stress} = JSON.parse(el("payload").textContent);
+const names = Object.keys(site.berths);
+const fmt = (x,n=1) => x == null ? "N/A" : x.toFixed(n);
+const pct = n => n == null ? "N/A" : fmt(100*n) + "%";
+const count = n => n == null ? "N/A" : n;
+const date = s => new Date(s.time).toLocaleDateString("en-GB",{day:"2-digit",month:"short",timeZone:"UTC"});
+const utc = s => s.time.slice(11,16) + " UTC";
+let current;
+const versions = {left:0,right:0};
+function cell(value, style="") {
+  const td = document.createElement("td");
+  if (value instanceof Node) td.append(value);
+  else td.textContent = count(value);
+  td.className = value == null ? "na" : style;
+  return td;
+}
+function table(id, headers, rows) {
+  const tab = document.createElement("table");
+  const head = tab.createTHead().insertRow();
+  for(const title of headers) {
+    const th = document.createElement("th");
+    th.textContent = title;
+    head.append(th);
+  }
+  const body = tab.createTBody();
+  for(const values of rows) {
+    const row = body.insertRow();
+    for(const v of values) row.append(v instanceof HTMLTableCellElement ? v : cell(v));
+  }
+  el(id).replaceChildren(tab);
+}
+async function load(url) {
+  const im = new Image();
+  im.src = url;
+  await im.decode();
+  return im;
+}
+function tint(ctx, mask, color) {
+  const layer = document.createElement("canvas");
+  layer.width = mask.width; layer.height = mask.height;
+  const ink = layer.getContext("2d");
+  ink.drawImage(mask,0,0);
+  const pixels = ink.getImageData(0,0,mask.width,mask.height);
+  for(let i=0; i<pixels.data.length; i+=4) {
+    pixels.data[i+3] = pixels.data[i] ? 145 : 0;
+    pixels.data.set(color,i);
+  }
+  ink.putImageData(pixels,0,0);
+  ctx.drawImage(layer,0,0);
+}
+async function draw(side) {
+  const version = ++versions[side];
+  const s = current.scenes[Number(el(side).value)];
+  const [img,mask,clip] = await Promise.all([s.rgb,s.invalid,s.clipped].map(load));
+  if(version !== versions[side]) return;
+  const canvas = el(side+"Map");
+  const scale = 5;
+  canvas.width = img.width * scale; canvas.height = img.height * scale;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(scale,scale);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img,0,0);
+  if(el("mask").checked) tint(ctx,mask,[147,158,181]);
+  if(el("clip").checked) tint(ctx,clip,[255,102,42]);
+  ctx.setLineDash([2.5,1.8]);
+  ctx.lineWidth = 0.5; ctx.strokeStyle = "#fff";
+  for(const points of [site.tank_area,...Object.values(site.berths)]) {
+    ctx.beginPath();
+    for(const [x,y] of points) ctx.lineTo(x+.5,y+.5);
+    ctx.closePath(); ctx.stroke();
+  }
+  function boxes(items,ref) {
+    ctx.setLineDash(ref ? [1.9,1.45] : []);
+    for(const d of items) {
+      const [x,y,x2,y2] = d.box;
+      ctx.lineWidth = 1.25;
+      ctx.strokeStyle = "#0c202a";
+      ctx.strokeRect(x,y,x2-x,y2-y);
+      ctx.lineWidth = .75;
+      ctx.strokeStyle = ref ? "#ff99dc" : d.kind === "tank" ? "#60ffd2" : "#ffcb52";
+      ctx.strokeRect(x,y,x2-x,y2-y);
+    }
+  }
+  const showDetections = el("boxes").checked;
+  const showReferences = el("refs").checked;
+  if(showDetections) boxes(s.boxes,false);
+  if(showReferences) boxes(s.refs,true);
+  const audit = current.metrics.tank_localization.per_scene.find(row=>row.scene===s.id);
+  const missed = audit ? s.refs.filter(r=>r.ref!=null && audit.missed_refs.includes(r.ref)) : [];
+  if(showReferences && showDetections && audit) {
+    ctx.setLineDash([]);
+    function ring([x1,y1,x2,y2],color) {
+      ctx.beginPath();
+      ctx.arc((x1+x2)/2,(y1+y2)/2,Math.hypot(x2-x1,y2-y1)/2+1,0,2*Math.PI);
+      ctx.lineWidth=1.7; ctx.strokeStyle="#10292e"; ctx.stroke();
+      ctx.lineWidth=.95; ctx.strokeStyle=color; ctx.stroke();
+    }
+    for(const r of missed) ring(r.box,"#ff99dc");
+    for(const box of audit.unmatched_predictions) ring(box,"#60ffd2");
+  }
+  el(side+"Count").textContent = count(s.tanks)+(s.tanks===1?" tank":" tanks")+"  /  "+count(s.vessels)+(s.vessels===1?" hull":" hulls");
+  el(side+"Zones").textContent = names.map(k=>k+" "+count(s.zones[k])).join("   ·   ")+"   /   "+utc(s);
+  const status = el(side+"Status");
+  if(!showReferences) {
+    status.textContent = "Usable coverage — tank area "+pct(s.quality.tank.coverage)+" · full crop "+pct(s.quality.crop.coverage);
+    return;
+  }
+  const zones = names.map(name=>{
+    const state=s.referenceZones[name];
+    return name+" "+(state===null?"excluded":state?"occupied":"empty");
+  });
+  const vesselScope = s.status.vessel==="insufficient_quality" ?
+    "Whole-date hull score excluded for coverage" : (["reviewed","empty"].includes(s.status.vessel) ?
+      "Whole-date hull boxes scored" : "Hull review "+s.status.vessel.replaceAll("_"," "));
+  const tankScope=["reviewed","empty"].includes(s.status.tank) ? "Tank boxes scored" :
+    "Tank review "+s.status.tank.replaceAll("_"," ");
+  const summary=["Berth references — "+zones.join(" · "),vesselScope+" · "+tankScope];
+  if(showDetections && audit) {
+    if(missed.length) summary.push("Missed map IDs "+missed.map(r=>r.ref).join(", "));
+    if(audit.unmatched_predictions.length) summary.push("Unmatched tank detections "+audit.unmatched_predictions.length);
+  }
+  status.textContent=summary.join("  /  ");
+}
+function refresh() {
+  el("refHelp").hidden=!el("refs").checked;
+  draw("left"); draw("right");
+}
+function selectSeries(index) {
+  current = series[index];
+  const {scenes, metrics:m, transitions, folder} = current;
+  for(const button of el("series").children) button.setAttribute("aria-pressed",button.value==index);
+  for(const side of ["left","right"]) {
+    const options = scenes.map((s,i)=>new Option(date(s)+" "+s.time.slice(0,4),i));
+    el(side).replaceChildren(...options);
+    el(side).value = side === "left" ? 0 : scenes.length - 1;
+  }
+  refresh();
+  el("links").replaceChildren();
+  for(const [file,label] of Object.entries({"before_after.png":"Before and after","berth_series.png":"Berth close-ups","timeline.png":"Timeline","timeline.csv":"Counts CSV","boxes.csv":"Boxes CSV","metrics.json":"Metrics","observations.json":"Sources and quality","transitions.json":"Transitions"})) {
+    const link = document.createElement("a");
+    link.href = folder + "/" + file; link.textContent = label;
+    el("links").append(link);
+  }
+  table("timeline",["Date","Time","Tanks","Large hulls",...names,"Annotated frame"],scenes.map((s,i)=>{
+    const button = document.createElement("button"); button.textContent = date(s);
+    button.onclick = () => {
+      el("left").value = Math.max(i-1,0); el("right").value = i;
+      refresh(); el("left").scrollIntoView({block:"center"});
+    };
+    const frame = document.createElement("a"); frame.textContent="Open PNG"; frame.href=folder+"/frames/"+s.id+".png";
+    return [button,utc(s),s.tanks,s.vessels,...names.map(k=>cell(s.zones[k],s.zones[k]?"on":"")),frame];
+  }));
+  const switches = transitions.flatMap((t,i)=>{
+    const items = Object.entries(t.occupancy_delta).filter(([k,n])=>n!==null && n!==0);
+    if(t.vessel_delta!==0 || !items.length) return [];
+    return [date(scenes[i])+" to "+date(scenes[i+1])+" — "+items.map(([k,n])=>k+(n>0?" gained":" lost")+" a detection").join(", ")+"."];
+  });
+  el("switches").textContent = (switches.length?"Same total, different occupied zones. "+switches.join(" "):"Occupancy is sampled at overpass times.")+" The observations do not link individual ships across dates.";
+  el("scope").textContent = index===0 ? "Development sequence. A pier joined a hull on 23 June. That miss prompted a change to the width measurement." :
+    index===2 ? "Historical audit. One scene per half-month by minimum tile cloud cover, April–September 2023. The first AI reader supplies the scoring labels." :
+    "Same-site temporal holdout. Treat these as descriptive results on selected later dates. The sample is small and the reference labels are proxies.";
+  const classes = [["tank","Tanks"],["vessel","Large hulls"]];
+  table("metrics",["Class","Dates scored","TP / FP / FN","Precision","Recall","F1","Mean IoU","Count MAE","F1 @ 0.75"],classes.map(([k,label])=>{
+    const x=m.boxes[k];
+    return [label,x.scored_count+" / "+scenes.length,[x.tp,x.fp,x.fn].join(" / "),pct(x.precision),pct(x.recall),pct(x.f1),fmt(x.mean_iou,3),fmt(x.count_mae,2),pct(m.boxes_iou_075[k].f1)];
+  }));
+  const loc=m.tank_localization;
+  const cap=loc.perfect_center_10px;
+  const notes=[];
+  if(cap.count) {
+    notes.push("With a 10 × 10 px detection, the largest possible IoU across these references is "+fmt(cap.max_max_iou,3)+
+      ". Even at perfect alignment, "+cap.attainable_at_075+" of "+cap.count+" reference observations can reach 0.75.");
+  }
+  if(loc.matched_only.count) notes.push("Mean center error for matched tanks is "+fmt(loc.matched_only.mean_center_error_px,3)+" px.");
+  for(const [id,n] of Object.entries(loc.misses_by_ref)) notes.push("Mapped tank "+id+" was missed on "+n+" scored dates.");
+  for(const row of loc.per_scene) {
+    if(row.matched<row.truth && row.truth===row.predicted) {
+      const when=date(scenes.find(s=>s.id===row.scene));
+      notes.push("On "+when+", the total was correct, but only "+row.matched+" of "+row.truth+" tank locations matched. Select that date and turn on References to inspect both errors.");
+    }
+  }
+  el("tankAudit").textContent=notes.join(" ");
+  const v=m.boxes.vessel;
+  el("sample").textContent="Whole-date hull scoring includes "+(v.tp+v.fn)+" labeled hulls on "+v.positive_dates+
+    " occupied dates and "+v.empty_dates+" reviewed empty dates. "+
+    (v.empty_dates ? "False alarms on reviewed empty dates occurred on "+v.empty_false_alarm_dates+" of "+v.empty_dates+" dates." :
+    "There is no eligible empty date to estimate how often the detector raises an alarm when all three zones are vacant.");
+  table("temporal",["Total change","Usable pairs","Exact delta","Direction","Mean absolute delta error"],classes.map(([k,label])=>{
+    const x=m.counts[k];
+    return [label,x.pair_count+" / "+transitions.length,pct(x.delta_accuracy),pct(x.direction_accuracy),fmt(x.delta_mae,2)];
+  }));
+  const z=m.berths;
+  el("zones").textContent = "Berth-level agreement on both endpoint states was "+z.correct+" / "+z.pair_count+
+    " usable comparisons ("+z.skipped_count+" excluded), including "+z.changed_correct+" / "+z.changed+
+    " occupancy switches. A usable berth can be scored separately when another berth is obscured.";
+  const p=m.persistence.all, r=m.reader_agreement;
+  el("persistence").textContent="Scoring only the later state on those "+p.n+" pairs, the current image was correct "+
+    p.current_correct+" times. Reusing the previous detection was correct "+p.prior_correct+" times.";
+  el("readers").textContent=r ? "Two AI readers agreed on "+r.agree+" / "+r.zones+" usable zone states out of "+
+    r.possible+" possible. They matched "+r.matches+" hull boxes at IoU ≥ 0.5. Agreement can include shared errors." : "";
+  table("spatial",["Adjacent dates","Hull delta",...names,"Tank repeatability","Withheld mismatches"],transitions.map((t,i)=>{
+    const st=t.tank_stability;
+    const deltas=names.map(k=>{
+      const n=t.occupancy_delta[k];
+      if(n===null) return null;
+      const scored=z.pairs.some(p=>p.before===t.before && p.after===t.after && p.zone===k);
+      const label=n===0?"Unchanged":(n>0?"Gained":"Lost");
+      return cell(label+(scored?"":" *"),!scored||n===0?"":(n>0?"up":"down"));
+    });
+    return [date(scenes[i])+" → "+date(scenes[i+1]),t.vessel_delta,...deltas,pct(st?.repeatability),st?st.unmatched.filter(d=>d.suppressed).length:null];
+  }));
+  table("quality",["Date","Region","Tile cloud","Usable","Unclassified","Cloud / cirrus","Dark / shadow","No data / defect","Clipped","White"],scenes.flatMap(s=>
+    Object.entries(s.quality).map(([name,q])=>{
+      const f=(...codes)=>pct(codes.reduce((a,k)=>a+q.scl_counts[k],0)/q.pixels);
+      return [date(s),name,fmt(s.tileCloud,2)+"%",cell(pct(q.coverage),q.coverage<0.95?"na":""),f(7),f(8,9,10),f(2,3),f(0,1),pct(q.clipped/q.pixels),pct(q.white/q.pixels)];
+    })
+  ));
+}
+series.forEach((group,i)=>{
+  const btn=document.createElement("button");
+  btn.value=i; btn.textContent=group.scenes[0].time.slice(0,4)+" "+group.name;
+  btn.onclick=()=>selectSeries(i); el("series").append(btn);
+});
+for(const key of ["boxes","refs","mask","clip","left","right"]) el(key).onchange=refresh;
+el("stressHelp").textContent=stress.methodology;
+table("stress",["Case","Pairs","Events","TP / FP / FN","Exact counts","Exact locations","Withheld pairs","Abstentions"],
+  stress.cases.map(c=>[c.case.replaceAll("_"," "),c.pairs,c.truth_events,[c.tp,c.fp,c.fn].join(" / "),
+    c.correct_count_delta_pairs+" / "+c.count_scored_pairs,c.exact_spatial_pairs,c.withheld_pairs,c.abstained_pairs]));
+selectSeries(0);
+</script>
+</html>

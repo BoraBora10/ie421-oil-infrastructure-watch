@@ -1,0 +1,7 @@
+{
+  "source": "https://www.eia.gov/dnav/pet/hist/RBRTED.htm",
+  "series": "EIA Europe Brent Spot Price FOB (USD per barrel)",
+  "retrieved": "2026-12-16",
+  "sha256": "f935c675e87811db4ccbcd546658dcede70167a3b1cb8c3ff9a097b0fa9b891e",
+  "html_sha256": "4e7014ce1f177b009e5d5815ab27864a5581077c288be17fb24b2b06dc2496f3"
+}

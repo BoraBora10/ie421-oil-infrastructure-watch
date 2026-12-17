@@ -1,0 +1,114 @@
+{
+  "name": "Le Havre",
+  "slug": "le_havre",
+  "location": "Normandy, France",
+  "source": "https://www.haropaport.com/fr/antiferle-havre",
+  "area": "Oil terminal in the outer harbor beside Port 2000. Two pier faces on the north side of the storage strip.",
+  "window": [
+    2520,
+    1420,
+    304,
+    240
+  ],
+  "grid": {
+    "tile": "30UYV",
+    "epsg": 32630,
+    "origin": [
+      699960,
+      5500020
+    ]
+  },
+  "tank_area": [
+    [
+      144,
+      149
+    ],
+    [
+      296,
+      169
+    ],
+    [
+      296,
+      183
+    ],
+    [
+      145,
+      161
+    ]
+  ],
+  "berths": {
+    "Diagonal": [
+      [
+        92,
+        117
+      ],
+      [
+        100,
+        111
+      ],
+      [
+        119,
+        134
+      ],
+      [
+        111,
+        140
+      ]
+    ],
+    "Quay": [
+      [
+        143,
+        130
+      ],
+      [
+        183,
+        136
+      ],
+      [
+        181,
+        147
+      ],
+      [
+        141,
+        141
+      ]
+    ]
+  },
+  "catalog_queries": [
+    "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=0.123%2C49.470%2C0.125%2C49.472&datetime=2023-01-01T00%3A00%3A00Z%2F2023-12-31T23%3A59%3A59Z&limit=250",
+    "https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-l2a&bbox=0.123%2C49.470%2C0.125%2C49.472&datetime=2024-01-01T00%3A00%3A00Z%2F2024-12-31T23%3A59%3A59Z&limit=250"
+  ],
+  "geometry_scenes": [
+    "S2A_30UYV_20220327_0_L2A",
+    "S2A_30UYV_20220416_0_L2A",
+    "S2B_30UYV_20220809_0_L2A",
+    "S2B_30UYV_20221227_0_L2A"
+  ],
+  "selection": "Retrospective monthly minimum tile cloud cover among acquisitions with STAC created and updated before 00:00 UTC on day 8 of the next month. Break ties by item ID.",
+  "scenes": [
+    "S2A_30UYV_20230121_0_L2A",
+    "S2A_30UYV_20230207_0_L2A",
+    "S2A_30UYV_20230302_0_L2A",
+    "S2B_30UYV_20230403_0_L2A",
+    "S2A_30UYV_20230528_0_L2A",
+    "S2B_30UYV_20230625_0_L2A",
+    "S2A_30UYV_20230710_0_L2A",
+    "S2B_30UYV_20230821_0_L2A",
+    "S2A_30UYV_20230915_0_L2A",
+    "S2A_30UYV_20231008_0_L2A",
+    "S2A_30UYV_20231107_0_L2A",
+    "S2A_30UYV_20231217_0_L2A",
+    "S2B_30UYV_20240111_1_L2A",
+    "S2B_30UYV_20240227_0_L2A",
+    "S2A_30UYV_20240306_0_L2A",
+    "S2B_30UYV_20240410_0_L2A",
+    "S2B_30UYV_20240507_0_L2A",
+    "S2B_30UYV_20240609_0_L2A",
+    "S2B_30UYV_20240729_0_L2A",
+    "S2B_30UYV_20240805_0_L2A",
+    "S2A_30UYV_20240919_0_L2A",
+    "S2B_30UYV_20241004_0_L2A",
+    "S2A_30UYV_20241128_0_L2A",
+    "S2B_30UYV_20241206_0_L2A"
+  ]
+}

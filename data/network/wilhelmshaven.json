@@ -1,0 +1,86 @@
+{
+  "slug": "wilhelmshaven",
+  "name": "Wilhelmshaven",
+  "location": "Germany",
+  "grid": {
+    "tile": "32UME",
+    "epsg": 32632,
+    "origin": [
+      399960,
+      6000000
+    ]
+  },
+  "window": [
+    4416,
+    6446,
+    168,
+    168
+  ],
+  "berths": {
+    "A": [
+      [
+        63,
+        48
+      ],
+      [
+        77,
+        44
+      ],
+      [
+        89,
+        79
+      ],
+      [
+        75,
+        83
+      ]
+    ],
+    "B": [
+      [
+        77,
+        86
+      ],
+      [
+        91,
+        82
+      ],
+      [
+        104,
+        122
+      ],
+      [
+        90,
+        126
+      ]
+    ]
+  },
+  "geometry_version": 1,
+  "anchor": "S2A_32UME_20220623_0_L2A",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_32UME_20220623_0_L2A",
+  "scenes": [
+    "S2B_32UME_20230117_0_L2A",
+    "S2A_32UME_20230228_0_L2A",
+    "S2A_32UME_20230323_0_L2A",
+    "S2B_32UME_20230417_0_L2A",
+    "S2B_32UME_20230527_0_L2A",
+    "S2A_32UME_20230608_0_L2A",
+    "S2A_32UME_20230708_0_L2A",
+    "S2A_32UME_20230810_0_L2A",
+    "S2A_32UME_20230909_0_L2A",
+    "S2A_32UME_20231029_0_L2A",
+    "S2A_32UME_20231125_0_L2A",
+    "S2B_32UME_20231220_0_L2A",
+    "S2B_32UME_20240109_0_L2A",
+    "S2B_32UME_20240201_0_L2A",
+    "S2B_32UME_20240309_0_L2A",
+    "S2A_32UME_20240426_0_L2A",
+    "S2B_32UME_20240501_0_L2A",
+    "S2A_32UME_20240625_0_L2A",
+    "S2B_32UME_20240720_0_L2A",
+    "S2B_32UME_20240806_0_L2A",
+    "S2A_32UME_20240920_0_L2A",
+    "S2B_32UME_20241005_0_L2A",
+    "S2A_32UME_20241129_0_L2A",
+    "S2A_32UME_20241222_0_L2A"
+  ]
+}

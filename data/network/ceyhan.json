@@ -1,0 +1,68 @@
+{
+  "slug": "ceyhan",
+  "name": "Ceyhan",
+  "location": "T\u00fcrkiye",
+  "grid": {
+    "tile": "36SYF",
+    "epsg": 32636,
+    "origin": [
+      699960,
+      4100040
+    ]
+  },
+  "window": [
+    6072,
+    1674,
+    168,
+    168
+  ],
+  "berths": {
+    "A": [
+      [
+        77,
+        62
+      ],
+      [
+        91,
+        62
+      ],
+      [
+        91,
+        106
+      ],
+      [
+        77,
+        106
+      ]
+    ]
+  },
+  "geometry_version": 1,
+  "anchor": "S2B_36SYF_20220828_0_L2A",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_36SYF_20220828_0_L2A",
+  "scenes": [
+    "S2B_36SYF_20230125_0_L2A",
+    "S2A_36SYF_20230209_0_L2A",
+    "S2A_36SYF_20230331_0_L2A",
+    "S2B_36SYF_20230415_0_L2A",
+    "S2B_36SYF_20230525_0_L2A",
+    "S2B_36SYF_20230624_0_L2A",
+    "S2B_36SYF_20230714_1_L2A",
+    "S2B_36SYF_20230823_0_L2A",
+    "S2B_36SYF_20230922_0_L2A",
+    "S2B_36SYF_20231022_0_L2A",
+    "S2B_36SYF_20231121_0_L2A",
+    "S2B_36SYF_20231201_0_L2A",
+    "S2A_36SYF_20240125_0_L2A",
+    "S2B_36SYF_20240229_0_L2A",
+    "S2B_36SYF_20240330_0_L2A",
+    "S2A_36SYF_20240404_0_L2A",
+    "S2B_36SYF_20240519_0_L2A",
+    "S2A_36SYF_20240603_0_L2A",
+    "S2B_36SYF_20240728_0_L2A",
+    "S2A_36SYF_20240812_0_L2A",
+    "S2B_36SYF_20240926_0_L2A",
+    "S2B_36SYF_20241006_0_L2A",
+    "S2A_36SYF_20241130_0_L2A",
+    "S2B_36SYF_20241215_0_L2A"
+  ]
+}

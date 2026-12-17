@@ -1,0 +1,16 @@
+{
+  "source": "European Central Bank",
+  "series": "EXR.D.USD.EUR.SP00.A",
+  "unit": "US dollars per euro",
+  "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2023-01-01&endPeriod=2025-04-30&format=csvdata",
+  "documentation": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "retrieved_utc": "2026-12-17",
+  "raw_sha256": "2bc5e80ca461d04bc5130af3079cfc6e90a4af3ba7dc6a59d3193cf5d6e02903",
+  "file": "eurusd.csv",
+  "sha256": "4f341eff9aa514b01985f7cfdcfdac4e8506778c86330bd5f4e480431fb3fc29",
+  "observations": 594,
+  "first_date": "2023-01-02",
+  "last_date": "2025-04-30",
+  "vintage": "Retrospective snapshot. Historical release vintages were not reconstructed.",
+  "transformation": "TIME_PERIOD and OBS_VALUE, ordered by date and rendered at four decimal places. Monthly log changes are calculated by this project."
+}
