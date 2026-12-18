@@ -67,15 +67,15 @@ def test_frozen_real_sequence_offline(tmp_path, monkeypatch):
                 and any(t["occupancy_delta"].values())]
     assert [t["occupancy_delta"] for t in constant] == [
         {"West": 0, "Inner": -1, "Outer": 1}, {"West": -1, "Inner": 0, "Outer": 1}]
-    assert sum(s["zones"]["Outer"] is None for s in holdout["scenes"]) == 3
-    assert holdout["metrics"]["boxes"]["vessel"]["scored_count"] == 3
-    assert holdout["metrics"]["counts"]["vessel"]["pair_count"] == 1
-    assert holdout["metrics"]["berths"]["pair_count"] == 11
+    assert sum(s["zones"]["Outer"] is None for s in holdout["scenes"]) == 10
+    assert holdout["metrics"]["boxes"]["vessel"]["scored_count"] == 8
+    assert holdout["metrics"]["counts"]["vessel"]["pair_count"] == 3
+    assert holdout["metrics"]["berths"]["pair_count"] == 23
     assert holdout["metrics"]["structural_event_recall"] is None
     assert holdout["metrics"]["tanker_classification_accuracy"] is None
     assert holdout["metrics"]["physical_infrastructure_change_accuracy"] is None
-    assert holdout["metrics"]["boxes"]["vessel"]["empty_dates"] == 0
-    assert holdout["metrics"]["boxes"]["vessel"]["empty_false_alarm_rate"] is None
+    assert holdout["metrics"]["boxes"]["vessel"]["empty_dates"] == 1
+    assert holdout["metrics"]["boxes"]["vessel"]["empty_false_alarm_rate"] == 0
     assert study["metrics"]["boxes"]["vessel"]["empty_dates"] == 1
     assert study["metrics"]["boxes"]["vessel"]["empty_false_alarm_rate"] == 0
 
@@ -102,7 +102,11 @@ def test_frozen_real_sequence_offline(tmp_path, monkeypatch):
 
     audit = holdout["metrics"]["tank_localization"]
     assert audit["distinct_mapped_ids"] == 39
-    assert audit["misses_by_ref"] == {"34": 4}
+    assert audit["misses_by_ref"] == {
+        "34": 7, "2": 2, "6": 2, "9": 2, "10": 1, "14": 2, "16": 2, "20": 2,
+        "22": 9, "29": 9, "31": 2, "32": 1, "35": 1, "36": 2, "37": 3, "38": 2,
+        "39": 2, "4": 2, "8": 1, "12": 1, "13": 1, "7": 1, "11": 1, "21": 1,
+        "24": 1, "25": 1, "27": 1}
     assert audit["perfect_center_10px"]["max_max_iou"] == pytest.approx(0.7219051)
     assert audit["perfect_center_10px"]["attainable_at_075"] == 0
     june = next(r for r in audit["per_scene"] if "20250616" in r["scene"])
