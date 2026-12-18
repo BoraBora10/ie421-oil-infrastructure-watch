@@ -14,7 +14,7 @@ A result worth inspecting is **19 May to 23 June 2024**. Two large hulls appear 
 
 ![Rotterdam berth occupancy across nine overpasses](figures/timeline.png)
 
-The study covers 27 Rotterdam observations and 336 other monthly crops across **14 additional ports**. A supervised occupancy classifier matched 61/80 eligible AI visual reviews versus 58/80 for the shape rule. Without Gothenburg both scored 58/77. Separate whole-image CNN experiments evaluate vessel localization against an imperfect public export. The revised model achieved F1 of 0.699 in Denmark and 0.280 in the US, where recall was 18%. The same evaluation pools were scored in an earlier run with a different original-model comparator. These comparisons are exploratory. No model here verifies tanker type, cargo, vessel identity or infrastructure damage.
+The study covers 42 Rotterdam observations and 336 other monthly crops across **14 additional ports**. A supervised occupancy classifier matched 61/80 eligible AI visual reviews versus 58/80 for the shape rule. Without Gothenburg both scored 58/77. Separate whole-image CNN experiments evaluate vessel localization against an imperfect public export. The revised model achieved F1 of 0.699 in Denmark and 0.280 in the US, where recall was 18%. The same evaluation pools were scored in an earlier run with a different original-model comparator. These comparisons are exploratory. No model here verifies tanker type, cargo, vessel identity or infrastructure damage.
 
 **The frozen vessel detector failed to transfer to the Finnish sample.** It matched 0/313 sampled expert boxes from 88 predictions on five 2022 dates, at both IoU 0.50 and 0.75. Adding July 2021 gave 0/437 from 110 predictions. Only 21.74% of each tile was sampled. The annotation policy and unreplicated masks leave the status of unmatched detections uncertain. See [the external validation](data/holdout_optical/README.md). Generic vessel labels cannot verify tanker type.
 
@@ -60,7 +60,7 @@ The [external validation record](data/holdout_optical/README.md) documents the s
 
 The [external site configurations](data/network/README.md) and [French terminal series](data/ports/README.md) document polygons, compact selection catalogs, native grids, acquisition cutoffs and checksum pins. The [macroeconomic data notes](data/macro/README.md) and [PortWatch notes](data/activity/README.md) specify references and transformations. Baseline runs and the chronology replay deliberately use different training histories. A new provider needs a defensible publication-time mapping and a new version of the label frame.
 
-The 2023 audit has separate IDs, pins and two AI readings. It never contributes to 2025 box scores. A new study ID may be inspected without a known pixel hash in the Rotterdam viewer. Benchmark **training** refuses to use unpinned data. Site identity, tile, CRS, affine transform and polygon checks prevent accidental reference reuse. Missing, cloudy and unreviewed cases are excluded from scoring. A usable berth can still appear in the reference overlay when a different berth blocks the aggregate count.
+The 2023 audit has separate IDs, pins and two AI readings. It never contributes to the 2025–2026 box scores. A new study ID may be inspected without a known pixel hash in the Rotterdam viewer. Benchmark **training** refuses to use unpinned data. Site identity, tile, CRS, affine transform and polygon checks prevent accidental reference reuse. Missing, cloudy and unreviewed cases are excluded from scoring. A usable berth can still appear in the reference overlay when a different berth blocks the aggregate count.
 
 ## Outputs
 
@@ -84,29 +84,29 @@ These are **proxy-label results**. A single OpenStreetMap inventory of 39 number
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2024 tanks | 8/9 | 309 / 0 / 3 | 100.0% | 99.0% | 0.713 | 0.38 | 0.0% |
 | 2024 large hulls | 8/9 | 12 / 0 / 0 | 100.0% | 100.0% | 0.951 | 0.00 | 100.0% |
-| 2025 tanks | 4/6 | 152 / 1 / 4 | 99.3% | 97.4% | 0.711 | 0.75 | 0.0% |
-| 2025 large hulls | 3/6 | 4 / 0 / 0 | 100.0% | 100.0% | 0.947 | 0.00 | 100.0% |
+| 2025–26 tanks | 13/21 | 445 / 9 / 62 | 98.0% | 87.8% | 0.708 | 4.08 | 0.0% |
+| 2025–26 large hulls | 8/21 | 8 / 2 / 3 | 80.0% | 72.7% | 0.903 | 0.12 | 76.2% |
 
 **The tank detector locates centers better than boundaries.** Its fixed 10 × 10 pixel boxes surround roughly 8-pixel map footprints. A centered 8 × 8 footprint inside a 10 × 10 box has IoU 0.64. None of the tank matches reaches 0.75. Low-contrast roofs can be missed, and registration, shadows and bright neighboring features can shift or add peaks.
 
-**Only four labeled hulls entered the complete-date holdout score.** On 12 May, 16 June and 3 July 2025 the Outer zone failed quality checks. The system still draws candidates in usable zones, but withholds the full vessel count and excludes those dates from full-scene scoring. June 16 has an explicit empty visual review and still fails the quality gate. This small, selected sample cannot establish reliable performance in other terminals, weather or seasons.
+**Eleven labeled hulls on seven complete holdout dates entered the box score, with eight matched and three missed; two predictions were unmatched.** On 12 May, 16 June and 3 July 2025, and on most later dates, the Outer zone failed quality checks. The system still draws candidates in usable zones, but withholds the full vessel count and excludes those dates from full-scene scoring. June 16 2025 has an explicit empty visual review and still fails the quality gate. One eligible empty holdout date, 5 November 2026, passed the quality gate with no false alarm. This small, selected sample cannot establish reliable performance in other terminals, weather or seasons.
 
-| Temporal check | 2024 study | 2025 holdout |
+| Temporal check | 2024 study | 2025–26 holdout |
 | --- | --- | --- |
-| Exact signed tank count delta against the fixed map | 5/6 eligible pairs of 8 | 1/2 eligible pairs of 5 |
-| Exact signed vessel count delta | 6/6 eligible pairs of 8 | 1/1 eligible pair of 5 |
-| Correct occupied/vacant state at both ends of a zone pair | 18/18 eligible of 24 | 11/11 eligible of 15 |
-| Correct occupancy switches among those pairs | 8/8 | 6/6 |
+| Exact signed tank count delta against the fixed map | 5/6 eligible pairs of 8 | 2/7 eligible pairs of 20 |
+| Exact signed vessel count delta | 6/6 eligible pairs of 8 | 2/3 eligible pairs of 20 |
+| Correct occupied/vacant state at both ends of a zone pair | 18/18 eligible of 24 | 22/23 eligible of 60 |
+| Correct occupancy switches among those pairs | 8/8 | 11/11 |
 
-Only **one of five** adjacent 2025 comparisons has complete three-zone coverage at both endpoints. A usable zone can contribute to the separate occupancy score when another zone is missing. The algorithm never bridges an excluded date. Each class must have an explicit positive or empty review at both dates. Asterisks in the report identify detector-only observations outside the reference score.
+Only **three of twenty** adjacent holdout comparisons have complete three-zone coverage at both endpoints: 10 August to 1 September 2025, 1 July to 12 August 2026, and 5 November to 17 December 2026. A usable zone can contribute to the separate occupancy score when another zone is missing. The algorithm never bridges an excluded date. Each class must have an explicit positive or empty review at both dates. Asterisks in the report identify detector-only observations outside the reference score.
 
 ### Interpretation
 
 - A large hull at an oil berth can motivate a tanker investigation. At 10 m per pixel a hull in this study is often just a few pixels wide. Shape and location alone cannot establish tanker type, cargo, vessel identity, capacity, loading status or a trajectory. The CSV reports unknown type. Tanker classification accuracy is unmeasured.
 - The detector compares boxes at the same positions over time. Repeatability is twice the number of spatial matches divided by the sum of the two detection counts. Each unmatched box is a candidate detection difference. A masked or channel-clipped pixel anywhere in that footprint on either date withholds the flag. The review layer compares each frame with the first date. Adjacent diagnostics remain available separately.
 - In the 2024 sequence, three adjacent unmatched box instances were withheld, including a loss of contrast near mapped tank 20. A one-box decrease does not establish demolition, and a consistent count can conceal a spatial mismatch. There are no independently verified construction or removal events here. Structural event recall and event false-alarm rates are unmeasured.
-- All four holdout tank misses involve map ID 34. On June 16 an unmatched detection made the total correct at the wrong location. No complete holdout date was a reviewed negative.
-- The 2024 series was chosen for visible examples and a cloudy counterexample. A June pier attachment inflated apparent hull width, so the width rule was refined on that series. The six later dates use the lowest available tile cloud cover per month from April through September 2025, skipping the already explored June 21 scene in favor of June 16. Treat these six dates as descriptive. The detector file and 2025 labels were kept unchanged in the subsequent comparisons. A general pixel-center correction applies to every scene. This tests later imagery of the same site. Independent human labels on new dates and sites are still needed.
+- The dominant holdout tank misses involve map IDs 34, 22 and 29, concentrated on the two low-sun winter dates 24 January 2026 and 17 December 2026. On June 16 2025 an unmatched detection made the total correct at the wrong location. The holdout now has one eligible empty date (5 November 2026).
+- The 2024 series was chosen for visible examples and a cloudy counterexample. A June pier attachment inflated apparent hull width, so the width rule was refined on that series. The 21 later dates use the lowest available tile cloud cover per month: six from April through September 2025 (skipping the already explored June 21 scene in favor of June 16) and fifteen from October 2025 through December 2026. Treat these later dates as descriptive. The detector file and the labels were kept unchanged in the subsequent comparisons. A general pixel-center correction applies to every scene. This tests later imagery of the same site. Independent human labels on new dates and sites are still needed.
 
 ## Data flow and editable inputs
 

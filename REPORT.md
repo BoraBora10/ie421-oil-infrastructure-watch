@@ -2,7 +2,7 @@
 
 **IE421 · Oil Infrastructure Watch**
 
-Rotterdam and 14 additional ports · 2023–2025
+Rotterdam and 14 additional ports · 2023–2026
 
 External vessel localization on the Finnish coast · 2021–2022
 
@@ -10,7 +10,7 @@ External vessel localization on the Finnish coast · 2021–2022
 
 Two large hulls were visible at Rotterdam on 19 May 2024. Five weeks later the count was still two, although a different pair of berths was occupied. This distinction motivates the project. Can a satellite reliably show **where activity changes**, and how much does that observation tell us about trade?
 
-The terminal study used 363 Sentinel-2 windows. On 80 usable, visually reviewed berth observations outside Rotterdam, a trained image classifier agreed with 61 AI readings and a shape rule agreed with 58. **Omitting Gothenburg leaves both at 58/77.** Rotterdam tank counts also hid location errors. Every one of 309 development tank detections contained a clipped display pixel, leaving the strict physical-change screen with no usable positive evidence.
+The terminal study used 378 Sentinel-2 windows. On 80 usable, visually reviewed berth observations outside Rotterdam, a trained image classifier agreed with 61 AI readings and a shape rule agreed with 58. **Omitting Gothenburg leaves both at 58/77.** Rotterdam tank counts also hid location errors. Every one of 309 development tank detections contained a clipped display pixel, leaving the strict physical-change screen with no usable positive evidence.
 
 A first neural detector matched only 7 of 180 US boxes, and changing CPU thread count reversed its ranking. A revised detector calibrated on separate Danish groups achieved F1 of 0.699 in Denmark and 0.280 in the US at overlap 0.50. Its US recall remained only 18%. **The frozen detector then failed on the Finnish coast.** On five 2022 dates, none of 88 predictions matched the 313 sampled expert boxes at IoU 0.50 or 0.75. Those are generic vessel labels. Tanker recognition remains unvalidated.
 
@@ -34,7 +34,7 @@ This IE421 project was developed with coding agents for retrieval, image review,
 
 | Evidence | Sample | Intended use |
 | --- | --- | --- |
-| Rotterdam Sentinel-2 L2A | 9 development dates in 2024, 6 later dates in 2025, 12 earlier dates in 2023 | Box locations, occupancy, repeatability |
+| Rotterdam Sentinel-2 L2A | 9 development dates in 2024, 21 later dates in 2025–2026, 12 earlier dates in 2023 | Box locations, occupancy, repeatability |
 | External Sentinel-2 L2A | 14 ports × 24 months, January 2023–December 2024 | Transfer, coverage and economic tests |
 | OpenStreetMap and image reviews | 39 mapped tanks, dated visibility checks, AI hull boxes and berth states | Proxy references with explicit exclusions |
 | SEN2MS optical export | Separate 128 × 128 patches with single-class vessel boxes | Learned ship localization experiment |
@@ -46,7 +46,7 @@ This IE421 project was developed with coding agents for retrieval, image review,
 
 **Geography.** Rotterdam's 304 × 240 pixel window covers 3.04 × 2.40 km on tile 31UET. Each other site has a separate grid, crop and fixed polygons, traced from imagery of jetty faces. The zones cover selected water areas. Some terminals handle multiple products. Official operator descriptions and visible geometry support the site context only. Coordinates, source scenes and selection catalogs accompany the project. Genoa's first polygons fell on land. The corrected geometry was checked against 2022 imagery and the four review dates were reread before the transfer scores were computed.
 
-**Sampling.** The 2024 development examples include a deliberately cloudy observation. The same-site 2025 series selects one date in April through September by low tile cloud cover, excluding an already explored June 21 scene. The separate 2023 audit picks the minimum tile cloud cover in days 1–15 and 16–end of April through September, breaking ties by item ID. Its labels also supply training examples for the occupancy classifier. It is not a test of that trained classifier. For the 14-port panel, one observation per month wins among catalog candidates dated before the specified decision cutoff. Cloudy selections stay in the denominator.
+**Sampling.** The 2024 development examples include a deliberately cloudy observation. The same-site holdout series selects one date per month by low tile cloud cover: six from April through September 2025 (excluding an already explored June 21 scene) and fifteen from October 2025 through December 2026. The separate 2023 audit picks the minimum tile cloud cover in days 1–15 and 16–end of April through September, breaking ties by item ID. Its labels also supply training examples for the occupancy classifier. It is not a test of that trained classifier. For the 14-port panel, one observation per month wins among catalog candidates dated before the specified decision cutoff. Cloudy selections stay in the denominator.
 
 **Implementation.** Python 3.11, NumPy, Pillow, SciPy and Requests provide the image pipeline. A small PyTorch model and PyArrow reader support the separate ship experiment. Maps and charts use local fonts. All predictions and scores run on CPU. The HTML audit embeds the Rotterdam images, boxes and masks. The written report is editable Markdown with a printable HTML rendition.
 
@@ -86,7 +86,7 @@ pᵢ = 1 / (1 + exp(−zᵢ))
 L  = Σᵢ [log(1 + exp(zᵢ)) − yᵢ zᵢ] + ½ ||w||²
 ```
 
-The threshold is 0.5. Training used 25 audited 2023 and 24 development 2024 Rotterdam zone readings, 25 occupied and 24 vacant in total. It excludes all 2025 scenes. A separate fit using only 2023, including its own scaler, agreed on 24/24 eligible 2024 states. This small same-site check offers little evidence of transfer. The logistic model produces an occupancy score. It cannot place boxes.
+The threshold is 0.5. Training used 25 audited 2023 and 24 development 2024 Rotterdam zone readings, 25 occupied and 24 vacant in total. It excludes all later 2025–2026 scenes. A separate fit using only 2023, including its own scaler, agreed on 24/24 eligible 2024 states. This small same-site check offers little evidence of transfer. The logistic model produces an occupancy score. It cannot place boxes.
 
 ## 4. Implementation and checks
 
@@ -102,7 +102,7 @@ Fixed scene catalogs → grid and hash checks → local RGB and SCL cache
 Separate labeled ship patches → overlap audit → box learning and evaluation
 ```
 
-Regression tests cover missing versus explicitly empty reviews, ambiguous geometry, invalid dates, clipping, stale output files, duplicates and aliases, timing cutoffs and unresolved future targets. The August 7 tank-20 test checks the general half-pixel correction. Detector thresholds and the 2025 evaluation files were preserved during this audit. The original workflow lacks a verifiable pre-evaluation freeze or independent record of reviewer blinding. The 2025 results are a descriptive same-site holdout.
+Regression tests cover missing versus explicitly empty reviews, ambiguous geometry, invalid dates, clipping, stale output files, duplicates and aliases, timing cutoffs and unresolved future targets. The August 7 tank-20 test checks the general half-pixel correction. Detector thresholds and the 2025 evaluation files were preserved during this audit. The original workflow lacks a verifiable pre-evaluation freeze or independent record of reviewer blinding. The 2025–2026 results are a descriptive same-site holdout.
 
 ## 5. Vision results
 
@@ -114,8 +114,8 @@ Regression tests cover missing versus explicitly empty reviews, ambiguous geomet
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2024 tank | 8/9 | 309/0/3 | 1.000 | 0.990 | 0.995 | 0.713 | 0.38 | 0.000 |
 | 2024 vessel | 8/9 | 12/0/0 | 1.000 | 1.000 | 1.000 | 0.951 | 0.00 | 1.000 |
-| 2025 tank | 4/6 | 152/1/4 | 0.993 | 0.974 | 0.984 | 0.711 | 0.75 | 0.000 |
-| 2025 vessel | 3/6 | 4/0/0 | 1.000 | 1.000 | 1.000 | 0.947 | 0.00 | 1.000 |
+| 2025 tank | 13/21 | 445/9/62 | 0.980 | 0.878 | 0.926 | 0.708 | 4.08 | 0.000 |
+| 2025 vessel | 8/21 | 8/2/3 | 0.800 | 0.727 | 0.762 | 0.903 | 0.12 | 0.762 |
 | 2023 tank | 9/12 | 333/3/18 | 0.991 | 0.949 | 0.969 | 0.698 | 1.67 | 0.000 |
 | 2023 vessel | 4/12 | 5/0/0 | 1.000 | 1.000 | 1.000 | 0.928 | 0.00 | 1.000 |
 
@@ -123,23 +123,23 @@ Regression tests cover missing versus explicitly empty reviews, ambiguous geomet
 
 *Table 1. Date eligibility and one-to-one object scores at IoU 0.50. The final column uses 0.75. MAE is in objects per date. In this table “vessel” denotes an AI-reviewed large hull, with unknown type.*
 
-The 2025 tank series repeats the same 39 OpenStreetMap identities on four eligible dates. All four misses involve mapped tank 34. On June 16 an unmatched western detection compensated for that miss, so the count was 39 while only 38 locations matched. Matched center error averaged 0.665 pixel. With these footprints a perfectly centered 10 × 10 prediction can reach at most 0.722 IoU. The zero tank F1 at 0.75 follows from geometry. Accurate physical boundaries have not been demonstrated.
+The 2025–2026 tank series repeats the same 39 OpenStreetMap identities on 13 eligible dates. The dominant misses involve mapped tanks 34, 22 and 29, and two low-sun winter dates, 24 January 2026 and 17 December 2026, account for most of them. On June 16 2025 an unmatched western detection compensated for the miss of tank 34, so the count was 39 while only 38 locations matched. Matched center error averaged 0.681 pixel. With these footprints a perfectly centered 10 × 10 prediction can reach at most 0.722 IoU. The zero tank F1 at 0.75 follows from geometry. Accurate physical boundaries have not been demonstrated.
 
-Only four hulls on three complete 2025 dates entered the box score. **No eligible empty holdout date** supports a whole-scene false alarm estimate. The 2023 and 2024 sets each contribute just one eligible empty date. The 2023 box score compares five hulls on four fully covered dates. The separate reader check also includes individual usable zones on partially covered dates. Two AI readers agreed on 25/25 usable zone states out of 36 possible and paired 13/13 eligible hull boxes at mean IoU 0.967. Shared visual mistakes remain possible.
+Eleven reviewed hulls on seven positive holdout dates entered the box score, alongside two unmatched predictions. **One eligible empty holdout date**, 5 November 2026, supports a whole-scene false alarm estimate: no candidate was detected there. The 2023 and 2024 sets each contribute just one eligible empty date. The 2023 box score compares five hulls on four fully covered dates. The separate reader check also includes individual usable zones on partially covered dates. Two AI readers agreed on 25/25 usable zone states out of 36 possible and paired 13/13 eligible hull boxes at mean IoU 0.967. Shared visual mistakes remain possible.
 
 <!-- transitions -->
 
 | Year | Pairs | Tank Δ | Hull Δ | Zones used | Both correct | Switches correct | Carry correct |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2024 | 8 | 5/6 | 6/6 | 18/24 | 18 | 8/8 | 10 |
-| 2025 | 5 | 1/2 | 1/1 | 11/15 | 11 | 6/6 | 5 |
+| 2025 | 20 | 2/7 | 2/3 | 23/60 | 22 | 11/11 | 11 |
 | 2023 | 11 | 5/6 | 2/2 | 18/33 | 18 | 8/8 | 10 |
 
 <!-- /transitions -->
 
 *Table 2. Correct signed deltas over usable date pairs, then usable zone pairs, both-endpoint matches, correctly captured switches and correct carry-forward predictions of the second state. The current observation agreed with every scored second state in these small cohorts.*
 
-Only **one of five** adjacent 2025 comparisons has complete vessel coverage at both ends. West and Inner are visible on May 12 and July 3 despite Outer being unavailable. Their references remain visible in the interactive audit. The 2024 sequence contains two constant-total switches, May 19 to June 23 and August 12 to September 21.
+Only **three of twenty** adjacent holdout comparisons have complete vessel coverage at both ends: 10 August to 1 September 2025, 1 July to 12 August 2026, and 5 November to 17 December 2026. West and Inner are visible on May 12 and July 3 2025 despite Outer being unavailable. Their references remain visible in the interactive audit. The 2024 sequence contains two constant-total switches, May 19 to June 23 and August 12 to September 21.
 
 ![Activity timeline in Rotterdam](figures/timeline.png)
 
