@@ -1,5 +1,7 @@
 # Oil Infrastructure Watch · IE421
 
+Group 25. Bora Koyuncuoglu & Chris Wu
+
 Can repeated Sentinel-2 observations distinguish a change in berth occupancy from a change in the number of visible ships? This class project examines the Maasvlakte Olie Terminal area in Rotterdam. It locates large storage tank roofs and vessel-shaped objects at three surveyed water zones. The application is historical oil-market research. The program runs locally and produces observations for review.
 
 A result worth inspecting is **19 May to 23 June 2024**. Two large hulls appear on each date. The pair of occupied zones changes from West and Inner to West and Outer. The same pattern of constant totals and different locations occurs on 12 August and 21 September. The images cannot establish whether the same vessel moved.
