@@ -6,6 +6,8 @@ Rotterdam and 14 additional ports · 2023–2026
 
 External vessel localization on the Finnish coast · 2021–2022
 
+By Bora Koyuncuogly and Chris Wu. Group 25.
+
 ## Abstract
 
 Two large hulls were visible at Rotterdam on 19 May 2024. Five weeks later the count was still two, although a different pair of berths was occupied. This distinction motivates the project. Can a satellite reliably show **where activity changes**, and how much does that observation tell us about trade?
