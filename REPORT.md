@@ -6,7 +6,7 @@ Rotterdam and 14 additional ports · 2023–2026
 
 External vessel localization on the Finnish coast · 2021–2022
 
-By Bora Koyuncuogly and Chris Wu. Group 25.
+By Bora Koyuncuoglu and Chris Wu. Group 25.
 
 ## Abstract
 
