@@ -1,5 +1,6 @@
 """Check the reader-facing project with and without the local data cache."""
 
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -10,6 +11,18 @@ import pytest
 from oilwatch import paper
 
 ROOT = paper.ROOT
+
+
+def test_holdout_years_in_published_tables():
+    ids = json.loads((ROOT / "data/holdout.json").read_text())
+    scenes = [{"datetime": date.fromisoformat(sid.split("_")[2]).isoformat()} for sid in ids]
+    years = paper.series_years(scenes)
+    assert years == "2025–2026"
+    assert paper.series_years(scenes[:6]) == "2025"
+    report = (ROOT / "REPORT.md").read_text()
+    for kind in ("tank", "vessel"):
+        assert f"| {years} {kind} |" in report
+    assert f"| {years} | {len(ids)-1} |" in report
 
 
 def test_published_links_and_figures():

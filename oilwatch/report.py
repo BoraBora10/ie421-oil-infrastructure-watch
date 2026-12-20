@@ -11,6 +11,13 @@ from PIL import Image
 from .assessment import load_reviews, REVIEWED
 
 
+def series_years(scenes):
+    """Label both dashboard and paper from the acquisition years in this run."""
+    years = [scene["datetime"][:4] for scene in scenes]
+    first, last = min(years), max(years)
+    return first if first == last else f"{first}–{last}"
+
+
 def _png(image):
     buf = BytesIO()
     Image.fromarray(image).save(buf, format="PNG", compress_level=2)
@@ -44,14 +51,18 @@ def _view(scene, truth, reviews, occupancy):
 
 def write_report(path, reports, site, stress):
     series = []
+    all_scenes = []
     for name, scenes, folder, transitions, metrics, directory in reports:
         truth, reviews, occupancy = load_reviews(scenes, site, directory)
+        all_scenes.extend(scenes)
         series.append({
-            "name": name, "folder": folder, "metrics": metrics, "transitions": transitions,
+            "name": name, "years": series_years(scenes), "folder": folder,
+            "metrics": metrics, "transitions": transitions,
             "scenes": [_view(s, truth, reviews, occupancy) for s in scenes],
         })
     data = json.dumps({"series": series, "site": site, "stress": stress}, allow_nan=False).replace("<", "\\u003c")
     template = Path(__file__).with_name("report.html").read_text(encoding="utf-8")
-    path.write_text(template.replace("@@SITE@@", escape(site["name"]))
+    years = series_years(all_scenes)
+    path.write_text(template.replace("@@YEARS@@", escape(years)).replace("@@SITE@@", escape(site["name"]))
                     .replace("@@LOCATION@@", escape(site["location"])).replace("@@JSON@@", data),
                     encoding="utf-8")

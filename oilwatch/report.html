@@ -125,7 +125,7 @@ footer {padding:20px 0; font-size:14px; color:var(--muted)}
   <p id="stressHelp" class="note"></p>
   <div class="table" id="stress"></div>
 </details>
-<footer>Contains modified Copernicus Sentinel data (2023–2025) &nbsp; · &nbsp; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors, ODbL</a> &nbsp; · &nbsp; <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Sentinel-2 COG archive</a></footer>
+<footer>Contains modified Copernicus Sentinel data (@@YEARS@@) &nbsp; · &nbsp; © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors, ODbL</a> &nbsp; · &nbsp; <a href="https://registry.opendata.aws/sentinel-2-l2a-cogs/">Sentinel-2 COG archive</a></footer>
 </main>
 <script type="application/json" id="payload">@@JSON@@</script>
 <script>
@@ -136,7 +136,7 @@ const names = Object.keys(site.berths);
 const fmt = (x,n=1) => x == null ? "N/A" : x.toFixed(n);
 const pct = n => n == null ? "N/A" : fmt(100*n) + "%";
 const count = n => n == null ? "N/A" : n;
-const date = s => new Date(s.time).toLocaleDateString("en-GB",{day:"2-digit",month:"short",timeZone:"UTC"});
+const date = s => new Date(s.time).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
 const utc = s => s.time.slice(11,16) + " UTC";
 let current;
 const versions = {left:0,right:0};
@@ -263,7 +263,7 @@ function selectSeries(index) {
   const {scenes, metrics:m, transitions, folder} = current;
   for(const button of el("series").children) button.setAttribute("aria-pressed",button.value==index);
   for(const side of ["left","right"]) {
-    const options = scenes.map((s,i)=>new Option(date(s)+" "+s.time.slice(0,4),i));
+    const options = scenes.map((s,i)=>new Option(date(s),i));
     el(side).replaceChildren(...options);
     el(side).value = side === "left" ? 0 : scenes.length - 1;
   }
@@ -291,7 +291,7 @@ function selectSeries(index) {
   el("switches").textContent = (switches.length?"Same total, different occupied zones. "+switches.join(" "):"Occupancy is sampled at overpass times.")+" The observations do not link individual ships across dates.";
   el("scope").textContent = index===0 ? "Development sequence. A pier joined a hull on 23 June. That miss prompted a change to the width measurement." :
     index===2 ? "Historical audit. One scene per half-month by minimum tile cloud cover, April–September 2023. The first AI reader supplies the scoring labels." :
-    "Same-site temporal holdout. Treat these as descriptive results on selected later dates. The sample is small and the reference labels are proxies.";
+    "Retrospective same-site holdout. The 17 December 2026 acquisition represents December month-to-date. These results describe a small sample with proxy labels.";
   const classes = [["tank","Tanks"],["vessel","Large hulls"]];
   table("metrics",["Class","Dates scored","TP / FP / FN","Precision","Recall","F1","Mean IoU","Count MAE","F1 @ 0.75"],classes.map(([k,label])=>{
     const x=m.boxes[k];
@@ -351,7 +351,7 @@ function selectSeries(index) {
 }
 series.forEach((group,i)=>{
   const btn=document.createElement("button");
-  btn.value=i; btn.textContent=group.scenes[0].time.slice(0,4)+" "+group.name;
+  btn.value=i; btn.textContent=group.years+" "+group.name;
   btn.onclick=()=>selectSeries(i); el("series").append(btn);
 });
 for(const key of ["boxes","refs","mask","clip","left","right"]) el(key).onchange=refresh;

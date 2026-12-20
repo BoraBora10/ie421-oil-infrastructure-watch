@@ -12,7 +12,9 @@ A result worth inspecting is **19 May to 23 June 2024**. Two large hulls appear 
 
 **[Read the complete IE421 project report](REPORT.md)** with annotated satellite images, methods, performance tables, forecast ledger and references.
 
-![Rotterdam berth occupancy across nine overpasses](figures/timeline.png)
+![Rotterdam berth occupancy across the nine 2024 development overpasses](figures/timeline.png)
+
+*The timeline shows the 2024 development series. Select **2025–2026 Holdout** in the local dashboard to inspect the 21 later dates.*
 
 The study covers 42 Rotterdam observations and 336 other monthly crops across **14 additional ports**. A supervised occupancy classifier matched 61/80 eligible AI visual reviews versus 58/80 for the shape rule. Without Gothenburg both scored 58/77. Separate whole-image CNN experiments evaluate vessel localization against an imperfect public export. The revised model achieved F1 of 0.699 in Denmark and 0.280 in the US, where recall was 18%. The same evaluation pools were scored in an earlier run with a different original-model comparator. These comparisons are exploratory. No model here verifies tanker type, cargo, vessel identity or infrastructure damage.
 
@@ -84,14 +86,14 @@ These are **proxy-label results**. A single OpenStreetMap inventory of 39 number
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2024 tanks | 8/9 | 309 / 0 / 3 | 100.0% | 99.0% | 0.713 | 0.38 | 0.0% |
 | 2024 large hulls | 8/9 | 12 / 0 / 0 | 100.0% | 100.0% | 0.951 | 0.00 | 100.0% |
-| 2025–26 tanks | 13/21 | 445 / 9 / 62 | 98.0% | 87.8% | 0.708 | 4.08 | 0.0% |
-| 2025–26 large hulls | 8/21 | 8 / 2 / 3 | 80.0% | 72.7% | 0.903 | 0.12 | 76.2% |
+| 2025–2026 tanks | 13/21 | 445 / 9 / 62 | 98.0% | 87.8% | 0.708 | 4.08 | 0.0% |
+| 2025–2026 large hulls | 8/21 | 8 / 2 / 3 | 80.0% | 72.7% | 0.903 | 0.12 | 76.2% |
 
 **The tank detector locates centers better than boundaries.** Its fixed 10 × 10 pixel boxes surround roughly 8-pixel map footprints. A centered 8 × 8 footprint inside a 10 × 10 box has IoU 0.64. None of the tank matches reaches 0.75. Low-contrast roofs can be missed, and registration, shadows and bright neighboring features can shift or add peaks.
 
-**Eleven labeled hulls on seven complete holdout dates entered the box score, with eight matched and three missed; two predictions were unmatched.** On 12 May, 16 June and 3 July 2025, and on most later dates, the Outer zone failed quality checks. The system still draws candidates in usable zones, but withholds the full vessel count and excludes those dates from full-scene scoring. June 16 2025 has an explicit empty visual review and still fails the quality gate. One eligible empty holdout date, 5 November 2026, passed the quality gate with no false alarm. This small, selected sample cannot establish reliable performance in other terminals, weather or seasons.
+**Eight holdout dates qualified for whole-scene vessel scoring.** Seven contained 11 labeled hulls. The detector matched eight, missed three and produced two unmatched predictions. Outer failed the quality check on 12 May, 16 June and 3 July 2025 and on seven of the 15 added dates. The system still draws candidates in usable zones, but withholds the full vessel count and excludes those dates from full-scene scoring. June 16 2025 has an explicit empty visual review and still fails the quality gate. One eligible empty holdout date, 5 November 2026, passed the quality gate with no false alarm. This small, selected sample cannot establish reliable performance in other terminals, weather or seasons.
 
-| Temporal check | 2024 study | 2025–26 holdout |
+| Temporal check | 2024 study | 2025–2026 holdout |
 | --- | --- | --- |
 | Exact signed tank count delta against the fixed map | 5/6 eligible pairs of 8 | 2/7 eligible pairs of 20 |
 | Exact signed vessel count delta | 6/6 eligible pairs of 8 | 2/3 eligible pairs of 20 |
@@ -106,7 +108,7 @@ Only **three of twenty** adjacent holdout comparisons have complete three-zone c
 - The detector compares boxes at the same positions over time. Repeatability is twice the number of spatial matches divided by the sum of the two detection counts. Each unmatched box is a candidate detection difference. A masked or channel-clipped pixel anywhere in that footprint on either date withholds the flag. The review layer compares each frame with the first date. Adjacent diagnostics remain available separately.
 - In the 2024 sequence, three adjacent unmatched box instances were withheld, including a loss of contrast near mapped tank 20. A one-box decrease does not establish demolition, and a consistent count can conceal a spatial mismatch. There are no independently verified construction or removal events here. Structural event recall and event false-alarm rates are unmeasured.
 - The dominant holdout tank misses involve map IDs 34, 22 and 29, concentrated on the two low-sun winter dates 24 January 2026 and 17 December 2026. On June 16 2025 an unmatched detection made the total correct at the wrong location. The holdout now has one eligible empty date (5 November 2026).
-- The 2024 series was chosen for visible examples and a cloudy counterexample. A June pier attachment inflated apparent hull width, so the width rule was refined on that series. The 21 later dates use the lowest available tile cloud cover per month: six from April through September 2025 (skipping the already explored June 21 scene in favor of June 16) and fifteen from October 2025 through December 2026. Treat these later dates as descriptive. The detector file and the labels were kept unchanged in the subsequent comparisons. A general pixel-center correction applies to every scene. This tests later imagery of the same site. Independent human labels on new dates and sites are still needed.
+- The 2024 series was chosen for visible examples and a cloudy counterexample. A June pier attachment inflated apparent hull width, so the width rule was refined on that series. The holdout is retrospective. The six April–September 2025 selections exclude the previously explored 21 June scene in favor of 16 June. The 15 additions from October 2025 through December 2026 each had the lowest tile cloud cover among the monthly 31UET candidates found in Earth Search at review. December 2026 was still in progress when [PR #1](https://github.com/BoraBora10/ie421-oil-infrastructure-watch/pull/1) opened on 18 December. Its 17 December scene represents **December month-to-date**. The extension retained the detector and the original six reviews. Selection in advance and reviewer blinding are unverified.
 
 ## Data flow and editable inputs
 
@@ -139,4 +141,4 @@ A separate check used window `[7150,3930,290,304]` on 31UET. Each exploratory cr
 | S2A_31UET_20220719_0_L2A | 572 | 2,107 | 2,698 |
 | S2B_31UET_20250621_0_L2A | 4,668 (5.30%) | 2,203 | 2,947 |
 
-Contains modified Copernicus Sentinel data (2022–2025). Map references © OpenStreetMap contributors, ODbL 1.0. The terminal operator describes the facility's crude oil storage and transshipment role. [Royal Vopak](https://www.vopak.com/terminals/maasvlakte-olie-terminal-rotterdam?language_content_entity=en) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+Contains modified Copernicus Sentinel data (2022–2026). Map references © OpenStreetMap contributors, ODbL 1.0. The terminal operator describes the facility's crude oil storage and transshipment role. [Royal Vopak](https://www.vopak.com/terminals/maasvlakte-olie-terminal-rotterdam?language_content_entity=en) · [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)

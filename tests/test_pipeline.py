@@ -67,6 +67,12 @@ def test_frozen_real_sequence_offline(tmp_path, monkeypatch):
                 and any(t["occupancy_delta"].values())]
     assert [t["occupancy_delta"] for t in constant] == [
         {"West": 0, "Inner": -1, "Outer": 1}, {"West": -1, "Inner": 0, "Outer": 1}]
+    assert [group["years"] for group in payload["series"]] == ["2024", "2025–2026", "2023"]
+    assert "Contains modified Copernicus Sentinel data (2023–2026)" in html
+    assert [s["id"] for s in holdout["scenes"]] == json.loads((original / "data/holdout.json").read_text())
+    added = [s for s in holdout["scenes"] if s["time"] >= "2025-10-01"]
+    assert len(added) == 15
+    assert sum(s["zones"]["Outer"] is None for s in added) == 7
     assert sum(s["zones"]["Outer"] is None for s in holdout["scenes"]) == 10
     assert holdout["metrics"]["boxes"]["vessel"]["scored_count"] == 8
     assert holdout["metrics"]["counts"]["vessel"]["pair_count"] == 3
