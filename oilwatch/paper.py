@@ -13,6 +13,7 @@ import markdown
 from PIL import Image, ImageDraw
 
 from .pipeline import ROOT, load_scene
+from .report import series_years
 from .visuals import _comparison, _text, _time
 
 INK = "#123940"
@@ -207,8 +208,6 @@ def optical_tables(root):
 def results(root, prices):
     base = root / "outputs"
     network = base / "network"
-    sets = {k: read(base / d / "metrics.json") for k, d in
-            [(2024, "."), (2025, "holdout"), (2023, "audit")]}
     out = {}
     improved = read(base / "refined/metrics.json")
     rows = []
@@ -239,12 +238,19 @@ def results(root, prices):
                            for k in ("learned", "shape", "mean", "zero")]])
     out["chronology"] = table(["Target", "+days", "n", "Learned", "Shape", "Mean", "Zero"], rows)
     boxes, transitions = [], []
-    for year, m in sets.items():
+    for folder in (".", "holdout", "audit"):
+        scenes = read(base / folder / "observations.json")
+        if folder == "holdout" and [s["id"] for s in scenes] != read(root / "data/holdout.json"):
+            raise ValueError("Stale holdout observations. Rerun python -m oilwatch before rendering.")
+        years = series_years(scenes)
+        m = read(base / folder / "metrics.json")
         for key in ["tank", "vessel"]:
             b = m["boxes"][key]
             scored = b["scored_count"]
             total = scored + b["skipped_count"]
-            boxes.append([str(year) + " " + key, f"{scored}/{total}",
+            if total != len(scenes):
+                raise ValueError(f"Scored and skipped dates disagree with the {folder} observations")
+            boxes.append([years + " " + key, f"{scored}/{total}",
                           "/".join(str(b[k]) for k in ("tp", "fp", "fn")),
                           *[fmt(b[k], 1, 3) for k in ("precision", "recall", "f1", "mean_iou")],
                           fmt(b["count_mae"]), fmt(m["boxes_iou_075"][key]["f1"], 1, 3)])
@@ -253,11 +259,11 @@ def results(root, prices):
             v = m["counts"][k]
             n = v["pair_count"]
             return f"{round(n * v['delta_accuracy'])}/{n}" if n else "—"
-        transitions.append([year, total - 1, delta("tank"), delta("vessel"),
+        transitions.append([years, len(scenes) - 1, delta("tank"), delta("vessel"),
                             f"{t['n']}/{t['n'] + z['skipped_count']}", z["correct"],
                             f"{z['changed_correct']}/{z['changed']}", t["prior_correct"]])
     out["boxes"] = table(["Series", "Dates", "TP/FP/FN", "P", "R", "F1", "IoU", "MAE", "F1@.75"], boxes)
-    out["transitions"] = table(["Year", "Pairs", "Tank Δ", "Hull Δ", "Zones used", "Both correct",
+    out["transitions"] = table(["Series", "Pairs", "Tank Δ", "Hull Δ", "Zones used", "Both correct",
                                 "Switches correct", "Carry correct"], transitions)
     stress = read(base / "stress.json")["cases"]
     out["stress"] = table(["Scenario", "True events", "TP/FP/FN", "Correct Δ", "Exact spatial",

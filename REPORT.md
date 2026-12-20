@@ -18,7 +18,7 @@ A first neural detector matched only 7 of 180 US boxes, and changing CPU thread 
 
 ![Two Rotterdam images with candidate boxes on May 19 and June 23](figures/switch.png)
 
-*Figure 1. Rotterdam, 19 May and 23 June 2024. Yellow boxes mark two hull candidates in each image. Inner loses a detection and Outer gains one. The images provide no way to identify the same ship on both dates. Green boxes cover all reported tank candidates.*
+*Figure 1. Two Rotterdam development observations, 19 May and 23 June 2024. Yellow boxes mark two hull candidates in each image. Inner loses a detection and Outer gains one. The images provide no way to identify the same ship on both dates. Green boxes cover all reported tank candidates.*
 
 ## 1. Introduction
 
@@ -46,7 +46,9 @@ This IE421 project was developed with coding agents for retrieval, image review,
 
 **Geography.** Rotterdam's 304 × 240 pixel window covers 3.04 × 2.40 km on tile 31UET. Each other site has a separate grid, crop and fixed polygons, traced from imagery of jetty faces. The zones cover selected water areas. Some terminals handle multiple products. Official operator descriptions and visible geometry support the site context only. Coordinates, source scenes and selection catalogs accompany the project. Genoa's first polygons fell on land. The corrected geometry was checked against 2022 imagery and the four review dates were reread before the transfer scores were computed.
 
-**Sampling.** The 2024 development examples include a deliberately cloudy observation. The same-site holdout series selects one date per month by low tile cloud cover: six from April through September 2025 (excluding an already explored June 21 scene) and fifteen from October 2025 through December 2026. The separate 2023 audit picks the minimum tile cloud cover in days 1–15 and 16–end of April through September, breaking ties by item ID. Its labels also supply training examples for the occupancy classifier. It is not a test of that trained classifier. For the 14-port panel, one observation per month wins among catalog candidates dated before the specified decision cutoff. Cloudy selections stay in the denominator.
+**Rotterdam sampling.** The 2024 development series includes a deliberately cloudy observation. The retrospective holdout uses one later acquisition per month. The first six cover April–September 2025, with 16 June replacing the previously explored 21 June scene. Each of the 15 additions from October 2025 through December 2026 matched the minimum tile cloud cover among the monthly 31UET candidates found in Earth Search at review. The [extension](https://github.com/BoraBora10/ie421-oil-infrastructure-watch/pull/1) was proposed on 18 December 2026. The 17 December acquisition represents **December month-to-date**. The recorded IDs fix the sample even if the catalog changes.
+
+**Other samples.** The separate 2023 audit picks the minimum tile cloud cover in days 1–15 and 16–end of April through September, breaking ties by item ID. Its labels also supply training examples for the occupancy classifier. It is not a test of that trained classifier. For the 14-port panel, one observation per month wins among catalog candidates dated before the specified decision cutoff. Cloudy selections stay in the denominator.
 
 **Implementation.** Python 3.11, NumPy, Pillow, SciPy and Requests provide the image pipeline. A small PyTorch model and PyArrow reader support the separate ship experiment. Maps and charts use local fonts. All predictions and scores run on CPU. The HTML audit embeds the Rotterdam images, boxes and masks. The written report is editable Markdown with a printable HTML rendition.
 
@@ -102,7 +104,7 @@ Fixed scene catalogs → grid and hash checks → local RGB and SCL cache
 Separate labeled ship patches → overlap audit → box learning and evaluation
 ```
 
-Regression tests cover missing versus explicitly empty reviews, ambiguous geometry, invalid dates, clipping, stale output files, duplicates and aliases, timing cutoffs and unresolved future targets. The August 7 tank-20 test checks the general half-pixel correction. Detector thresholds and the 2025 evaluation files were preserved during this audit. The original workflow lacks a verifiable pre-evaluation freeze or independent record of reviewer blinding. The 2025–2026 results are a descriptive same-site holdout.
+Regression tests cover missing versus explicitly empty reviews, ambiguous geometry, invalid dates, clipping, stale output files, duplicates and aliases, timing cutoffs and unresolved future targets. The August 7 tank-20 test checks the general half-pixel correction. The extension retained the detector, original six scene IDs, pixel hashes and review values. The records do not establish advance selection of the additional dates, reviewer blinding or a pre-evaluation freeze. The 2025–2026 results describe performance at the same site against AI reviews and repeated map footprints.
 
 ## 5. Vision results
 
@@ -114,8 +116,8 @@ Regression tests cover missing versus explicitly empty reviews, ambiguous geomet
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2024 tank | 8/9 | 309/0/3 | 1.000 | 0.990 | 0.995 | 0.713 | 0.38 | 0.000 |
 | 2024 vessel | 8/9 | 12/0/0 | 1.000 | 1.000 | 1.000 | 0.951 | 0.00 | 1.000 |
-| 2025 tank | 13/21 | 445/9/62 | 0.980 | 0.878 | 0.926 | 0.708 | 4.08 | 0.000 |
-| 2025 vessel | 8/21 | 8/2/3 | 0.800 | 0.727 | 0.762 | 0.903 | 0.12 | 0.762 |
+| 2025–2026 tank | 13/21 | 445/9/62 | 0.980 | 0.878 | 0.926 | 0.708 | 4.08 | 0.000 |
+| 2025–2026 vessel | 8/21 | 8/2/3 | 0.800 | 0.727 | 0.762 | 0.903 | 0.12 | 0.762 |
 | 2023 tank | 9/12 | 333/3/18 | 0.991 | 0.949 | 0.969 | 0.698 | 1.67 | 0.000 |
 | 2023 vessel | 4/12 | 5/0/0 | 1.000 | 1.000 | 1.000 | 0.928 | 0.00 | 1.000 |
 
@@ -129,10 +131,10 @@ Eleven reviewed hulls on seven positive holdout dates entered the box score, alo
 
 <!-- transitions -->
 
-| Year | Pairs | Tank Δ | Hull Δ | Zones used | Both correct | Switches correct | Carry correct |
+| Series | Pairs | Tank Δ | Hull Δ | Zones used | Both correct | Switches correct | Carry correct |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2024 | 8 | 5/6 | 6/6 | 18/24 | 18 | 8/8 | 10 |
-| 2025 | 20 | 2/7 | 2/3 | 23/60 | 22 | 11/11 | 11 |
+| 2025–2026 | 20 | 2/7 | 2/3 | 23/60 | 22 | 11/11 | 11 |
 | 2023 | 11 | 5/6 | 2/2 | 18/33 | 18 | 8/8 | 10 |
 
 <!-- /transitions -->
@@ -141,13 +143,13 @@ Eleven reviewed hulls on seven positive holdout dates entered the box score, alo
 
 Only **three of twenty** adjacent holdout comparisons have complete vessel coverage at both ends: 10 August to 1 September 2025, 1 July to 12 August 2026, and 5 November to 17 December 2026. West and Inner are visible on May 12 and July 3 2025 despite Outer being unavailable. Their references remain visible in the interactive audit. The 2024 sequence contains two constant-total switches, May 19 to June 23 and August 12 to September 21.
 
-![Activity timeline in Rotterdam](figures/timeline.png)
+![Rotterdam timeline for nine 2024 development dates](figures/timeline.png)
 
-*Figure 3. Counts and per-berth detections by overpass. A gap means the observation is unavailable. Time between observations varies.*
+*Figure 3. Counts and per-berth detections for the nine 2024 development observations. A gap means the observation is unavailable. The dashboard’s 2025–2026 Holdout tab shows the separate 21-date series.*
 
-![Enlarged views of all Rotterdam berth observations](figures/berth_series.png)
+![Enlarged berth views from the 2024 Rotterdam development series](figures/berth_series.png)
 
-*Figure 4. The same water zones across nine dates. Comparing these crops helps distinguish an occupied location from a fixed jetty. A change of zone cannot establish a vessel trajectory.*
+*Figure 4. The same water zones across the nine 2024 development dates. Comparing these crops helps distinguish an occupied location from a fixed jetty. A change of zone cannot establish a vessel trajectory.*
 
 ### 5.2 Where structural monitoring fails
 
@@ -473,7 +475,7 @@ The most defensible finding is spatial. A constant count hid visible changes in 
 
 ## 9. References and data attribution
 
-- Contains modified Copernicus Sentinel data (2022–2025). [Earth Search STAC](https://earth-search.aws.element84.com/v1/api.html) and [Sentinel-2 COG archive](https://registry.opendata.aws/sentinel-2-l2a-cogs/) supply the catalog and image blocks. [Copernicus Sentinel-2 products](https://sentiwiki.copernicus.eu/web/s2-products) describes the product layers.
+- Contains modified Copernicus Sentinel data (2022–2026). [Earth Search STAC](https://earth-search.aws.element84.com/v1/api.html) and [Sentinel-2 COG archive](https://registry.opendata.aws/sentinel-2-l2a-cogs/) supply the catalog and image blocks. [Copernicus Sentinel-2 products](https://sentiwiki.copernicus.eu/web/s2-products) describes the product layers.
 - © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Numbered Rotterdam tank ways and versions are recorded with the reference inventory. [Vopak](https://www.vopak.com/terminals/maasvlakte-olie-terminal-rotterdam?language_content_entity=en), [HAROPA](https://www.haropaport.com/fr/antiferle-havre), [Marseille Fos](https://www.marseille-port.fr/en/les-bassins), [Trieste TAL](https://www.tal-oil.com/en/transalpine-pipeline/trieste) and [Port of Gdańsk](https://www.portgdansk.pl/en/about-port/terminals-and-quays/liquid-fuel-terminal/) describe terminal context.
 - Janne Mäyrä and Ari-Pekka Jokinen, Finnish Environment Institute (Syke), [marine vessel annotations, 2024](https://doi.org/10.5281/zenodo.10046342), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We projected, sampled and clipped boxes for aggregate comparisons. [March 2025 catalog](https://doi.org/10.5281/zenodo.15019034) used for revision checks only. Contains modified Copernicus Sentinel data (2021–2022) from [Google Cloud Public Data](https://cloud.google.com/storage/docs/public-datasets/sentinel-2). See the [Sentinel legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice), [true-color definition](https://sentiwiki.copernicus.eu/web/glossary) and [sample decoding](https://github.com/python-pillow/Pillow/blob/12.2.0/src/libImaging/Jpeg2KDecode.c#L135-L176).
 - jfloresf, [sen2ms-optical export](https://huggingface.co/datasets/jfloresf/sen2ms-optical), revision `878772d858d31d6a491d1ecf459b821b68377351`. See Section 5.4 for attribution and label uncertainty.
