@@ -32,10 +32,11 @@ Use Python 3.11 with [the tested base versions](requirements.txt). The optional 
 python -m oilwatch
 python -m oilwatch --all
 python -m oilwatch --all --offline
+python -m oilwatch.summary
 python -m pytest -q
 ```
 
-The first command runs just the three Rotterdam series. The second also builds the cross-port results, the timeline and atlas, the supervised occupancy comparison, PortWatch statistics and both forecast experiments. Four scene workers are the default. Set `--workers 1` through `--workers 8` as needed. Replays use verified local inputs. A missing crop fails in offline mode. Data-dependent tests skip when their inputs are absent. The full cached terminal and port run took about six seconds here, separate from CNN training.
+The first command runs just the three Rotterdam series. The second also builds the cross-port results, the timeline and atlas, the supervised occupancy comparison, PortWatch statistics and both forecast experiments. `python -m oilwatch.summary` prints a compact text summary of the latest `outputs/` (add `--json` for machine-readable output). Four scene workers are the default. Set `--workers 1` through `--workers 8` as needed. Replays use verified local inputs. A missing crop fails in offline mode. Data-dependent tests skip when their inputs are absent. The full cached terminal and port run took about six seconds here, separate from CNN training.
 
 - Open `outputs/report.html` locally. Select any two dates or click the timeline. Toggle original imagery, detections, eligible references, the quality mask and display clipping. The HTML includes all source pixels for these views. Its download links require the other output files.
 - The dossier under `outputs/network/` includes `panel.csv`, `observations.json`, `classifier.json`, `activity.json`, `brent.json`, `forecast.json` and `chronology.json`. These include sample exclusions, input hashes, overlapping dates, fit parameters, issued forecasts and matched losses. The [external reference notes](references/network_notes.md) document uncertain cases.
